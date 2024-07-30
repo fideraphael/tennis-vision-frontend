@@ -5,13 +5,18 @@ import numpy as np
 mp_drawing = mp.solutions.drawing_utils
 mp_pose = mp.solutions.pose
 
+combined_output_name = input("Enter the name of the combined output file: ")
+print(f"Combined output file will be saved as {combined_output_name}.avi")
+wireframe_output_name = input("Enter the name of the wireframe output file: ")
+print(f"Wireframe output file will be saved as {wireframe_output_name}.avi")
+
 # Start capturing video input from the webcam
 cap = cv2.VideoCapture(0)
 
 #Initialize the VideoCapture object
 fourcc = cv2.VideoWriter_fourcc(*'XVID')
-out = cv2.VideoWriter('outputs/output.avi', fourcc, 22.0, (640*2, 480))
-wireout = cv2.VideoWriter('outputs/wireframe.avi', fourcc, 22.0, (640, 480))
+out = cv2.VideoWriter(f'outputs/{combined_output_name}.avi', fourcc, 22.0, (640*2, 480))
+wireOut = cv2.VideoWriter(f'outputs/{wireframe_output_name}.avi', fourcc, 22.0, (640, 480))
 # Initialize MediaPipe Pose
 with mp_pose.Pose(min_detection_confidence=0.5, min_tracking_confidence=0.5) as pose:
     while cap.isOpened():
@@ -38,7 +43,7 @@ with mp_pose.Pose(min_detection_confidence=0.5, min_tracking_confidence=0.5) as 
 
         # Write Frame to Output
         out.write(frame)
-        wireout.write(blank_image)
+        wireOut.write(blank_image)
 
         #Display the frame
         cv2.imshow('Frame', frame)
