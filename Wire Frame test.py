@@ -1,5 +1,6 @@
 import cv2
 import mediapipe as mp
+import numpy as np
 
 mp_drawing = mp.solutions.drawing_utils
 mp_pose = mp.solutions.pose
@@ -7,6 +8,10 @@ mp_pose = mp.solutions.pose
 # Start capturing video input from the webcam
 cap = cv2.VideoCapture(0)
 
+#Initialize the VideoCapture object
+fourcc = cv2.VideoWriter_fourcc(*'XVID')
+out = cv2.VideoWriter('outputs/output.avi', fourcc, 22.0, (640*2, 480))
+wireout = cv2.VideoWriter('outputs/wireframe.avi', fourcc, 22.0, (640, 480))
 # Initialize MediaPipe Pose
 with mp_pose.Pose(min_detection_confidence=0.5, min_tracking_confidence=0.5) as pose:
     while cap.isOpened():
@@ -23,14 +28,20 @@ with mp_pose.Pose(min_detection_confidence=0.5, min_tracking_confidence=0.5) as 
         # Perform pose estimation
         results = pose.process(image)
 
-        # Draw the pose annotations on the image
-        image.flags.writeable = True
-        image = cv2.cvtColor(image, cv2.COLOR_RGB2BGR)
-        mp_drawing.draw_landmarks(image, results.pose_landmarks, mp_pose.POSE_CONNECTIONS)
+        # Create a blank image
+        blank_image = np.zeros(frame.shape, dtype=np.uint8)
 
-        # Display the image
-        cv2.imshow('MediaPipe Pose', image)
+        mp_drawing.draw_landmarks(blank_image, results.pose_landmarks, mp_pose.POSE_CONNECTIONS)
 
+        # Concatenate the two images
+        frame = np.concatenate((frame, blank_image), axis=1)
+
+        # Write Frame to Output
+        out.write(frame)
+        wireout.write(blank_image)
+
+        #Display the frame
+        cv2.imshow('Frame', frame)
         # Break the loop if 'q' is pressed
         if cv2.waitKey(10) & 0xFF == ord('q'):
             break
