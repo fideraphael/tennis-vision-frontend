@@ -60,7 +60,8 @@ class Session extends StatelessWidget {
                 ],
               ),
             ),
-            SizedBox(
+            Container(
+              color: Colors.white,
               width: height * 0.8,
               height: height * 0.8,
               child: score.ProgressIndicator(

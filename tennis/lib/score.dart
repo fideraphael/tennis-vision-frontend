@@ -64,30 +64,29 @@ class _ProgressIndicatorExampleState extends State<ProgressIndicatorExample> wit
     // Get screenWidth here
     final screenWidth = MediaQuery.of(context).size.width;
 
-    return Scaffold(
-      body: Padding(
-        padding: const EdgeInsets.all(20.0),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: <Widget>[
-            Stack(
-              alignment: Alignment.center,
-              children: [
-                CircularProgressIndicator(
-                  valueColor: AlwaysStoppedAnimation<Color?>(colorAnimation.value),
-                  value: controller.value, // Progress value
-                  semanticsLabel: 'Circular progress indicator',
+    return Container( // Container to set the background
+      color: Colors.white, // Set the background color to white
+      padding: const EdgeInsets.all(20.0),
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: <Widget>[
+          Stack(
+            alignment: Alignment.center,
+            children: [
+              CircularProgressIndicator(
+                valueColor: AlwaysStoppedAnimation<Color?>(colorAnimation.value),
+                value: controller.value, // Progress value
+                semanticsLabel: 'Circular progress indicator',
+              ),
+              Text(
+                '${(controller.value * 100).toStringAsFixed(1)}%',
+                style: TextStyle(
+                  fontSize: screenWidth * 0.03, // Responsive font size
                 ),
-                Text(
-                  '${(controller.value * 100).toStringAsFixed(1)}%',
-                  style: TextStyle(
-                    fontSize: screenWidth * 0.03, // Responsive font size
-                  ),
-                ),
-              ],
-            ),
-          ],
-        ),
+              ),
+            ],
+          ),
+        ],
       ),
     );
   }
