@@ -8,12 +8,16 @@ class SessionPage extends StatelessWidget {
     final screenWidth = MediaQuery.of(context).size.width;
     final screenHeight = MediaQuery.of(context).size.height;
 
+    // Define uniform width and height for sessions
+    final double sessionWidth = screenWidth * 0.9;
+    final double sessionHeight = screenHeight * 0.1244; // You can adjust this value
+
     return Scaffold(
       body: Column(
         children: [
           Container(
             width: screenWidth,
-            height: screenHeight * 0.9,
+            height: screenHeight,
             clipBehavior: Clip.antiAlias,
             decoration: BoxDecoration(color: Color(0xFFD0E4C0)),
             child: Stack(
@@ -28,27 +32,6 @@ class SessionPage extends StatelessWidget {
                     color: Colors.white,
                     child: Padding(
                       padding: const EdgeInsets.symmetric(horizontal: 16.0),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          Text(
-                            '12:30',
-                            style: TextStyle(
-                              color: Color(0xFF170E2B),
-                              fontSize: screenWidth * 0.04,
-                              fontFamily: 'Roboto',
-                              fontWeight: FontWeight.w500,
-                            ),
-                          ),
-                          Row(
-                            children: [
-                              Icon(Icons.signal_cellular_alt, size: screenWidth * 0.05),
-                              SizedBox(width: 6),
-                              Icon(Icons.battery_full, size: screenWidth * 0.04),
-                            ],
-                          ),
-                        ],
-                      ),
                     ),
                   ),
                 ),
@@ -60,32 +43,32 @@ class SessionPage extends StatelessWidget {
                     sessionName: 'Session 1',
                     sessionDate: '28/08/2024 - 6:31',
                     progressValue: 0.886,
-                    width: screenWidth * 0.9,
-                    height: screenHeight * 0.2,
+                    width: sessionWidth, // Use the variable here
+                    height: sessionHeight, // Use the variable here
                   ),
                 ),
                 // Session 2
                 Positioned(
                   left: screenWidth * 0.05,
-                  top: screenHeight * 0.35,
+                  top: screenHeight * 0.30, // Adjust the position if needed
                   child: Session(
                     sessionName: 'Session 2',
                     sessionDate: '28/08/2024 - 5:44',
                     progressValue: 0.561,
-                    width: screenWidth * 0.9,
-                    height: screenHeight * 0.2,
+                    width: sessionWidth, // Use the variable here
+                    height: sessionHeight, // Use the variable here
                   ),
                 ),
                 // Session 3
                 Positioned(
                   left: screenWidth * 0.05,
-                  top: screenHeight * 0.6,
+                  top: screenHeight * 0.48, // Adjust the position if needed
                   child: Session(
                     sessionName: 'Session 3',
                     sessionDate: '28/08/2024 - 6:10',
-                    progressValue: 0.231,
-                    width: screenWidth * 0.9,
-                    height: screenHeight * 0.2,
+                    progressValue: 0.494,
+                    width: sessionWidth, // Use the variable here
+                    height: sessionHeight, // Use the variable here
                   ),
                 ),
               ],
