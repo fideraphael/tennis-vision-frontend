@@ -1,127 +1,98 @@
 import 'package:flutter/material.dart';
+import 'score.dart' as score;
+import 'sessions.dart';
 
 class SessionPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
+    final screenWidth = MediaQuery.of(context).size.width;
+    final screenHeight = MediaQuery.of(context).size.height;
+
     return Scaffold(
-      body: SafeArea(
-        child: LayoutBuilder(
-          builder: (context, constraints) {
-            return Container(
-              decoration: BoxDecoration(
-                color: Color(0xFF314D65),
-                image: DecorationImage(
-                  image: NetworkImage("https://via.placeholder.com/1130x764"),
-                  fit: BoxFit.cover,
-                  alignment: Alignment.topCenter,
-                ),
-              ),
-              child: Column(
-                children: [
-                  _buildAppBar(),
-                  Expanded(
-                    child: Center(
-                      child: _buildStartSessionButton(constraints),
+      body: Column(
+        children: [
+          Container(
+            width: screenWidth,
+            height: screenHeight * 0.9,
+            clipBehavior: Clip.antiAlias,
+            decoration: BoxDecoration(color: Color(0xFFD0E4C0)),
+            child: Stack(
+              children: [
+                // Status bar
+                Positioned(
+                  left: 0,
+                  top: 0,
+                  child: Container(
+                    width: screenWidth,
+                    height: screenHeight * 0.05,
+                    color: Colors.white,
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 16.0),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Text(
+                            '12:30',
+                            style: TextStyle(
+                              color: Color(0xFF170E2B),
+                              fontSize: screenWidth * 0.04,
+                              fontFamily: 'Roboto',
+                              fontWeight: FontWeight.w500,
+                            ),
+                          ),
+                          Row(
+                            children: [
+                              Icon(Icons.signal_cellular_alt, size: screenWidth * 0.05),
+                              SizedBox(width: 6),
+                              Icon(Icons.battery_full, size: screenWidth * 0.04),
+                            ],
+                          ),
+                        ],
+                      ),
                     ),
                   ),
-                  _buildAudioFeedbackToggle(),
-                ],
-              ),
-            );
-          },
-        ),
-      ),
-    );
-  }
-
-  Widget _buildAppBar() {
-    return Container(
-      height: 38,
-      color: Colors.white,
-      child: Row(
-        children: [
-          Padding(
-            padding: const EdgeInsets.all(8.0),
-            child: FlutterLogo(size: 24),
-          ),
-          Spacer(),
-          Icon(Icons.menu),
-          SizedBox(width: 8),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildStartSessionButton(BoxConstraints constraints) {
-    return Container(
-      width: constraints.maxWidth * 0.8,
-      child: ElevatedButton(
-        onPressed: () {
-          // Add your onPressed logic here
-        },
-        child: Padding(
-          padding: const EdgeInsets.symmetric(vertical: 16.0),
-          child: Text(
-            'Start Session',
-            style: TextStyle(
-              fontSize: 18,
-              fontWeight: FontWeight.bold,
-            ),
-          ),
-        ),
-        style: ElevatedButton.styleFrom(
-          backgroundColor: Colors.white,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(30),
-          ),
-        ),
-      ),
-    );
-  }
-
-  Widget _buildAudioFeedbackToggle() {
-    return Padding(
-      padding: const EdgeInsets.all(16.0),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          SwitchExample(),
-          SizedBox(width: 8),
-          Text(
-            'Enable Audio Feedback',
-            style: TextStyle(
-              color: Colors.white,
-              fontSize: 14,
-              fontWeight: FontWeight.w400,
+                ),
+                // Session 1
+                Positioned(
+                  left: screenWidth * 0.05,
+                  top: screenHeight * 0.12,
+                  child: Session(
+                    sessionName: 'Session 1',
+                    sessionDate: '28/08/2024 - 6:31',
+                    progressValue: 0.886,
+                    width: screenWidth * 0.9,
+                    height: screenHeight * 0.2,
+                  ),
+                ),
+                // Session 2
+                Positioned(
+                  left: screenWidth * 0.05,
+                  top: screenHeight * 0.35,
+                  child: Session(
+                    sessionName: 'Session 2',
+                    sessionDate: '28/08/2024 - 5:44',
+                    progressValue: 0.561,
+                    width: screenWidth * 0.9,
+                    height: screenHeight * 0.2,
+                  ),
+                ),
+                // Session 3
+                Positioned(
+                  left: screenWidth * 0.05,
+                  top: screenHeight * 0.6,
+                  child: Session(
+                    sessionName: 'Session 3',
+                    sessionDate: '28/08/2024 - 6:10',
+                    progressValue: 0.231,
+                    width: screenWidth * 0.9,
+                    height: screenHeight * 0.2,
+                  ),
+                ),
+              ],
             ),
           ),
         ],
       ),
-    );
-  }
-}
-
-
-class SwitchExample extends StatefulWidget {
-  const SwitchExample({super.key});
-
-  @override
-  State<SwitchExample> createState() => _SwitchExampleState();
-}
-
-class _SwitchExampleState extends State<SwitchExample> {
-  bool light = true;
-
-  @override
-  Widget build(BuildContext context) {
-    return Switch(
-      value: light,
-      activeColor: Colors.blue,
-      onChanged: (bool value) {
-        setState(() {
-          light = value;
-        });
-      },
     );
   }
 }

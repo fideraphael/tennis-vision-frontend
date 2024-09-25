@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'camera.dart';
 import 'feedback.dart';
 import 'session.dart';
-import 'score.dart';
+import 'score.dart' as score;
 
 void main() {
   runApp(MyApp());
@@ -69,16 +69,6 @@ class MyHomePage extends StatelessWidget {
             },
             child: Icon(Icons.alarm_rounded),
             tooltip: 'Go to Sessions',
-          ),
-          SizedBox(height: 10),
-          FloatingActionButton(
-            heroTag: 'progressButton',
-            onPressed: () {
-              Navigator.push(
-                  context, MaterialPageRoute(builder: (context) => const ProgressIndicator()));
-            },
-            child: Icon(Icons.egg_outlined),
-            tooltip: 'Go to loading',
           ),
         ],
       ),
