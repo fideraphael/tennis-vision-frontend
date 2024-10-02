@@ -15,18 +15,12 @@ class SessionPage extends StatelessWidget {
     final double sessionHeight = screenHeight * 0.13; // Adjustable
 
     return Scaffold(
-      drawer: const AppDrawer(),
+      appBar: AppBar(
+              title: const Text('Sessions'),
+            ),
+            drawer: const AppDrawer(),
       body: Column(
         children: [
-          // Status bar
-          Container(
-            width: screenWidth,
-            height: screenHeight * 0.05,
-            color: Colors.white,
-            child: const Padding(
-              padding: EdgeInsets.symmetric(horizontal: 16.0),
-            ),
-          ),
           Expanded(
             child: Container(
               color: const Color(0xFFD0E4C0), // Light green background

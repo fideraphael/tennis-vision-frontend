@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'drawer.dart';
 
 class FullReportPage extends StatelessWidget {
   @override
@@ -7,7 +8,10 @@ class FullReportPage extends StatelessWidget {
     final screenHeight = MediaQuery.of(context).size.height;
 
     return Scaffold(
-      appBar: AppBar(title: Text('Full Report')),
+      appBar: AppBar(
+              title: const Text('Full Report'),
+            ),
+            drawer: const AppDrawer(),
       body: Container(
         width: screenWidth,
         height: screenHeight,

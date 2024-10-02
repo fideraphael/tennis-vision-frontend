@@ -4,6 +4,7 @@ import 'main.dart';
 import 'camera.dart';
 import 'feedback.dart';
 import 'session.dart';
+import 'full_report.dart';
 
 class AppDrawer extends StatelessWidget {
   const AppDrawer({super.key});
@@ -54,6 +55,15 @@ class AppDrawer extends StatelessWidget {
                 MaterialPageRoute(builder: (context) => SessionPage()),
               );
             }
+          ),
+          ListTile(
+             title: const Text('Full Report'),
+             onTap: () {
+               Navigator.pushReplacement(
+                 context,
+                 MaterialPageRoute(builder: (context) => FullReportPage()),
+               );
+             }
           ),
         ],
       ),
