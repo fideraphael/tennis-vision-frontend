@@ -4,6 +4,7 @@ import 'camera.dart';
 import 'feedback.dart';
 import 'session.dart';
 import 'drawer.dart';
+import 'full_report.dart';
 
 void main() {
   runApp(MyApp());
@@ -71,6 +72,17 @@ class MyHomePage extends StatelessWidget {
             child: Icon(Icons.alarm_rounded),
             tooltip: 'Go to Sessions',
           ),
+          SizedBox(height: 10),
+            FloatingActionButton(
+              heroTag: 'fullReportButton',
+              onPressed: () {
+                // Navigate to Full Report Page
+                Navigator.push(
+                    context, MaterialPageRoute(builder: (context) => FullReportPage()));
+              },
+              child: Icon(Icons.area_chart),
+              tooltip: 'Go to full report',
+            ),
         ],
       ),
       floatingActionButtonLocation: FloatingActionButtonLocation.endFloat,
