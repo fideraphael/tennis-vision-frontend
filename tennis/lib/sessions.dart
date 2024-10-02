@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'score.dart' as score;
+import 'feedback.dart';
 
 class Session extends StatelessWidget {
   final String sessionName;
@@ -18,59 +19,68 @@ class Session extends StatelessWidget {
   }) : super(key: key);
 
   @override
-  Widget build(BuildContext context) {
-    return Container(
-      width: width,
-      height: height,
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(25),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withOpacity(0.1),
-            blurRadius: 4,
-            offset: Offset(0, 2),
+    Widget build(BuildContext context) {
+      return GestureDetector(
+        onTap: () {
+          // Navigate to FeedbackPage when the session is tapped
+          Navigator.push(
+            context,
+            MaterialPageRoute(builder: (context) => const FeedbackPage()),
+          );
+        },
+        child: Container(
+          width: width,
+          height: height,
+          decoration: BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.circular(25),
+            boxShadow: [
+              BoxShadow(
+                color: Colors.black.withOpacity(0.1),
+                blurRadius: 4,
+                offset: Offset(0, 2),
+              ),
+            ],
           ),
-        ],
-      ),
-      child: Padding(
-        padding: const EdgeInsets.all(10.0),
-        child: Row(
-          children: [
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Text(
-                    sessionName,
-                    style: TextStyle(
-                      fontSize: 16,
-                      fontWeight: FontWeight.bold,
-                    ),
+          child: Padding(
+            padding: const EdgeInsets.all(10.0),
+            child: Row(
+              children: [
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Text(
+                        sessionName,
+                        style: TextStyle(
+                          fontSize: 16,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                      SizedBox(height: 4),
+                      Text(
+                        sessionDate,
+                        style: TextStyle(
+                          fontSize: 12,
+                          color: Colors.grey[600],
+                        ),
+                      ),
+                    ],
                   ),
-                  SizedBox(height: 4),
-                  Text(
-                    sessionDate,
-                    style: TextStyle(
-                      fontSize: 12,
-                      color: Colors.grey[600],
-                    ),
+                ),
+                Container(
+                  color: Colors.white,
+                  width: height * 0.8,
+                  height: height * 0.8,
+                  child: score.ProgressIndicator(
+                    progress: progressValue,
                   ),
-                ],
-              ),
+                ),
+              ],
             ),
-            Container(
-              color: Colors.white,
-              width: height * 0.8,
-              height: height * 0.8,
-              child: score.ProgressIndicator(
-                progress: progressValue,
-              ),
-            ),
-          ],
+          ),
         ),
-      ),
-    );
+      );
+    }
   }
-}
