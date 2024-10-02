@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-
+import 'full_report.dart';
 import 'drawer.dart';
 
 class FeedbackPage extends StatefulWidget {
@@ -29,14 +29,6 @@ class _FeedbackPageState extends State<FeedbackPage> {
                   child: Image.network(
                     'https://via.placeholder.com/350x150',
                     fit: BoxFit.cover,
-                  ),
-                ),
-                Positioned(
-                  bottom: 20,
-                  left: 20,
-                  child: const Text(
-                    '12:30',
-                    style: TextStyle(color: Colors.white, fontSize: 24),
                   ),
                 ),
               ],
@@ -69,7 +61,11 @@ class _FeedbackPageState extends State<FeedbackPage> {
                   ),
                   const SizedBox(height: 24),
                   ElevatedButton(
-                    onPressed: () {},
+                    onPressed: () {
+                    // Navigate to Full Report Page
+                    Navigator.push(
+                        context, MaterialPageRoute(builder: (context) => FullReportPage()));
+                    },
                     child: const Text('See Full Report'),
                     style: ElevatedButton.styleFrom(minimumSize: const Size(double.infinity, 50)),
                   )
