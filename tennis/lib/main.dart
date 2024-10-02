@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'camera.dart';
 import 'feedback.dart';
 import 'session.dart';
-import 'score.dart' as score;
+import 'drawer.dart';
 
 void main() {
   runApp(MyApp());
@@ -29,6 +29,7 @@ class MyHomePage extends StatelessWidget {
       appBar: AppBar(
         title: Text('Home Page'),
       ),
+      drawer: const AppDrawer(),
       body: Center(
         child: Text(
           'Hello, World!',
