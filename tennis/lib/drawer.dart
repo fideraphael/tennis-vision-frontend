@@ -39,15 +39,15 @@ class AppDrawer extends StatelessWidget {
               );
             },
           ),
-          ListTile(
-            title: const Text('Feedback'),
-            onTap: () {
-              Navigator.pushReplacement(
-                context,
-                MaterialPageRoute(builder: (context) => const FeedbackPage()),
-              );
-            },
-          ),
+          // ListTile(
+          //   title: const Text('Feedback'),
+          //   onTap: () {
+          //     Navigator.pushReplacement(
+          //       context,
+          //       MaterialPageRoute(builder: (context) => const FeedbackPage()),
+          //     );
+          //   },
+          // ),
           ListTile(
             title: const Text('Sessions'),
             onTap: () {

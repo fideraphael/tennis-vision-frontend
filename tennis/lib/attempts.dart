@@ -90,11 +90,14 @@ class _AttemptsPageState extends State<AttemptsPage> {
                         currentVelocities = widget.allVelocities[0];
                       });
 
-                      // Navigate to FeedbackPage on tap
+                      // Navigate to FeedbackPage on tap with data specific to each attempt
                       Navigator.push(
                         context,
                         MaterialPageRoute(
-                          builder: (context) => FeedbackPage(),
+                          builder: (context) => FeedbackPage(
+                            serveScore: widget.allServeScores[0][index],  // Pass specific score
+                            velocity: widget.allVelocities[0][index],  // Pass specific velocity
+                          ),
                         ),
                       );
                     },

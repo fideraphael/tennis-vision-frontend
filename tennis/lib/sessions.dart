@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'score.dart' as score;
-import 'feedback.dart';
+import 'attempts.dart';
 
 class Session extends StatelessWidget {
   final String sessionName;
@@ -22,10 +22,19 @@ class Session extends StatelessWidget {
     Widget build(BuildContext context) {
       return GestureDetector(
         onTap: () {
-          // Navigate to FeedbackPage when the session is tapped
+          // Navigate to AttemptsPage when the session is tapped
           Navigator.push(
             context,
-            MaterialPageRoute(builder: (context) => const FeedbackPage()),
+            MaterialPageRoute(
+              builder: (context) => AttemptsPage(
+                allServeScores: [
+                  [5.0, 6.2, 4.8, 7.1]
+                ],
+                allVelocities: [
+                  [120, 130, 125, 140]
+                ],
+              ),
+            ),
           );
         },
         child: Container(

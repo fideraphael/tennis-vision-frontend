@@ -3,7 +3,14 @@ import 'full_report.dart';
 import 'drawer.dart';
 
 class FeedbackPage extends StatefulWidget {
-  const FeedbackPage({Key? key}) : super(key: key);
+  final double serveScore;
+  final double velocity;
+
+  const FeedbackPage({
+    Key? key,
+    required this.serveScore,
+    required this.velocity,
+  }) : super(key: key);
 
   @override
   _FeedbackPageState createState() => _FeedbackPageState();
@@ -44,9 +51,15 @@ class _FeedbackPageState extends State<FeedbackPage> {
                   const SizedBox(height: 16),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                    children: const [
-                      ScoreIndicator(title: 'Serve Score', value: '65%'),
-                      ScoreIndicator(title: 'Ball Speed', value: '100 km/h'),
+                    children: [
+                      ScoreIndicator(
+                        title: 'Serve Score',
+                        value: '${widget.serveScore.toStringAsFixed(1)}',  // Show score with 1 decimal
+                      ),
+                      ScoreIndicator(
+                        title: 'Ball Speed',
+                        value: '${widget.velocity.toStringAsFixed(1)} km/h',  // Show speed with unit
+                      ),
                     ],
                   ),
                   const SizedBox(height: 24),
@@ -62,12 +75,16 @@ class _FeedbackPageState extends State<FeedbackPage> {
                   const SizedBox(height: 24),
                   ElevatedButton(
                     onPressed: () {
-                    // Navigate to Full Report Page
-                    Navigator.push(
-                        context, MaterialPageRoute(builder: (context) => FullReportPage()));
+                      // Navigate to Full Report Page
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(builder: (context) => FullReportPage()),
+                      );
                     },
                     child: const Text('See Full Report'),
-                    style: ElevatedButton.styleFrom(minimumSize: const Size(double.infinity, 50)),
+                    style: ElevatedButton.styleFrom(
+                      minimumSize: const Size(double.infinity, 50),
+                    ),
                   )
                 ],
               ),
@@ -83,15 +100,25 @@ class ScoreIndicator extends StatelessWidget {
   final String title;
   final String value;
 
-  const ScoreIndicator({required this.title, required this.value, Key? key}) : super(key: key);
+  const ScoreIndicator({
+    required this.title,
+    required this.value,
+    Key? key,
+  }) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
     return Column(
       children: <Widget>[
-        Text(value, style: const TextStyle(fontSize: 24, fontWeight: FontWeight.bold)),
+        Text(
+          value,
+          style: const TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
+        ),
         const SizedBox(height: 4),
-        Text(title, style: const TextStyle(fontSize: 16)),
+        Text(
+          title,
+          style: const TextStyle(fontSize: 16),
+        ),
       ],
     );
   }
