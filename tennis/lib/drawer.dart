@@ -74,14 +74,10 @@ class AppDrawer extends StatelessWidget {
                   MaterialPageRoute(
                     builder: (context) => AttemptsPage(
                       allServeScores: [
-                        [5.0, 6.2, 4.8, 7.1],
-                        [4.5, 5.0, 6.0, 6.5],
-                        [6.1, 6.5, 5.8, 7.0],
+                        [5.0, 6.2, 4.8, 7.1]
                       ],
                       allVelocities: [
-                        [120, 130, 125, 140],
-                        [115, 118, 122, 130],
-                        [130, 135, 140, 145],
+                        [120, 130, 125, 140]
                       ],
                     ),
                   ),

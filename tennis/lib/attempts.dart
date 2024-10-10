@@ -1,6 +1,7 @@
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
 import 'drawer.dart';
+import 'feedback.dart';
 
 class AttemptsPage extends StatefulWidget {
   final List<List<double>> allServeScores;
@@ -30,7 +31,8 @@ class _AttemptsPageState extends State<AttemptsPage> {
     }
   }
 
-  int get numberOfAttempts => widget.allServeScores.length;
+  // Count the number of attempts based on the number of data points in the first list
+  int get numberOfAttempts => currentServeScores.length;
 
   @override
   Widget build(BuildContext context) {
@@ -84,9 +86,17 @@ class _AttemptsPageState extends State<AttemptsPage> {
                     onTap: () {
                       setState(() {
                         currentAttemptIndex = index;
-                        currentServeScores = widget.allServeScores[index];
-                        currentVelocities = widget.allVelocities[index];
+                        currentServeScores = widget.allServeScores[0];
+                        currentVelocities = widget.allVelocities[0];
                       });
+
+                      // Navigate to FeedbackPage on tap
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) => FeedbackPage(),
+                        ),
+                      );
                     },
                     child: Padding(
                       padding: const EdgeInsets.symmetric(vertical: 8.0),
