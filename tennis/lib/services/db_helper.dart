@@ -94,4 +94,13 @@ class DatabaseHelper {
       return Attempt.fromMap(maps[i]);
     });
   }
+  // Get all sessions
+  Future<List<Session>> getSessions() async {
+    final db = await database;
+    final List<Map<String, dynamic>> maps = await db.query('sessions');
+
+    return List.generate(maps.length, (i) {
+      return Session.fromMap(maps[i]);
+    });
+  }
 }
