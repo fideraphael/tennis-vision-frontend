@@ -1,12 +1,20 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 import 'camera.dart';
 import 'feedback.dart';
 import 'session.dart';
 import 'drawer.dart';
 import 'full_report.dart';
+import 'package:serious_python/serious_python.dart';
 
-void main() {
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  try {
+    await SeriousPython.run("app/app.zip", appFileName: "endpoint/endpoint.py");
+  } catch (e) {
+    print("SeriousPython error: $e");
+  }
   runApp(MyApp());
 }
 
