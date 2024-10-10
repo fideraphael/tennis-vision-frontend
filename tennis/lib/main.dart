@@ -33,7 +33,7 @@ class MyHomePage extends StatelessWidget {
       drawer: const AppDrawer(),
       body: Center(
         child: Text(
-          'Hello, World!',
+          'Tennis App',
           style: TextStyle(fontSize: 24),
         ),
       ),

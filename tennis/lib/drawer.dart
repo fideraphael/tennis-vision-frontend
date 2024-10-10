@@ -5,6 +5,7 @@ import 'camera.dart';
 import 'feedback.dart';
 import 'session.dart';
 import 'full_report.dart';
+import 'attempts.dart';
 
 class AppDrawer extends StatelessWidget {
   const AppDrawer({super.key});
@@ -65,6 +66,21 @@ class AppDrawer extends StatelessWidget {
                );
              }
           ),
+          ListTile(
+               title: const Text('Attempts'),
+               onTap: () {
+                 Navigator.pushReplacement(
+                   context,
+                   MaterialPageRoute(
+                       builder: (context) => AttemptsPage(
+                         serveScores: [5.0, 6.2, 4.8, 7.1],  // Example data
+                         velocities: [120, 135, 125, 140],    // Example data
+                         attempts: ['Attempt 1', 'Attempt 2', 'Attempt 3'],
+                       ),
+                     ),
+                 );
+               }
+            ),
         ],
       ),
     );
