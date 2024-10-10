@@ -67,19 +67,27 @@ class AppDrawer extends StatelessWidget {
              }
           ),
           ListTile(
-               title: const Text('Attempts'),
-               onTap: () {
-                 Navigator.pushReplacement(
-                   context,
-                   MaterialPageRoute(
-                       builder: (context) => AttemptsPage(
-                         serveScores: [5.0, 6.2, 4.8, 7.1],  // Example data
-                         velocities: [120, 135, 125, 140],    // Example data
-                         attempts: ['Attempt 1', 'Attempt 2', 'Attempt 3'],
-                       ),
-                     ),
-                 );
-               }
+              title: Text('Attempts'),
+              onTap: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => AttemptsPage(
+                      allServeScores: [
+                        [5.0, 6.2, 4.8, 7.1],
+                        [4.5, 5.0, 6.0, 6.5],
+                        [6.1, 6.5, 5.8, 7.0],
+                      ],
+                      allVelocities: [
+                        [120, 130, 125, 140],
+                        [115, 118, 122, 130],
+                        [130, 135, 140, 145],
+                      ],
+                      attempts: ['Attempt 1', 'Attempt 2', 'Attempt 3'],
+                    ),
+                  ),
+                );
+              },
             ),
         ],
       ),
