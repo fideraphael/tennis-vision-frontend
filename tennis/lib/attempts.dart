@@ -5,13 +5,11 @@ import 'drawer.dart';
 class AttemptsPage extends StatefulWidget {
   final List<List<double>> allServeScores;
   final List<List<double>> allVelocities;
-  final List<String> attempts;
 
   const AttemptsPage({
     Key? key,
     required this.allServeScores,
     required this.allVelocities,
-    required this.attempts,
   }) : super(key: key);
 
   @override
@@ -19,16 +17,20 @@ class AttemptsPage extends StatefulWidget {
 }
 
 class _AttemptsPageState extends State<AttemptsPage> {
-  List<double> currentServeScores = []; // To hold the scores of the currently selected attempt
-  List<double> currentVelocities = [];   // To hold the velocities of the currently selected attempt
+  List<double> currentServeScores = [];
+  List<double> currentVelocities = [];
+  int currentAttemptIndex = 0;
 
   @override
   void initState() {
     super.initState();
-    // Initialize with the first attempt's scores and velocities
-    currentServeScores = widget.allServeScores.isNotEmpty ? widget.allServeScores[0] : [];
-    currentVelocities = widget.allVelocities.isNotEmpty ? widget.allVelocities[0] : [];
+    if (widget.allServeScores.isNotEmpty) {
+      currentServeScores = widget.allServeScores[0];
+      currentVelocities = widget.allVelocities[0];
+    }
   }
+
+  int get numberOfAttempts => widget.allServeScores.length;
 
   @override
   Widget build(BuildContext context) {
@@ -37,13 +39,12 @@ class _AttemptsPageState extends State<AttemptsPage> {
         title: const Text("Attempts"),
       ),
       drawer: const AppDrawer(),
-      backgroundColor: Colors.blueGrey[900], // Page background color
+      backgroundColor: Colors.blueGrey[900],
       body: Padding(
         padding: const EdgeInsets.all(16.0),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            // Top Graphs
             Expanded(
               flex: 3,
               child: Row(
@@ -60,8 +61,6 @@ class _AttemptsPageState extends State<AttemptsPage> {
               ),
             ),
             const SizedBox(height: 16),
-
-            // Central Text (e.g. Review)
             Container(
               padding: const EdgeInsets.all(16),
               decoration: BoxDecoration(
@@ -76,17 +75,15 @@ class _AttemptsPageState extends State<AttemptsPage> {
               ),
             ),
             const SizedBox(height: 16),
-
-            // Attempts List
             Expanded(
               flex: 4,
               child: ListView.builder(
-                itemCount: widget.attempts.length,
+                itemCount: numberOfAttempts,
                 itemBuilder: (context, index) {
                   return GestureDetector(
                     onTap: () {
                       setState(() {
-                        // Update the graph data for both serve scores and velocities
+                        currentAttemptIndex = index;
                         currentServeScores = widget.allServeScores[index];
                         currentVelocities = widget.allVelocities[index];
                       });
@@ -100,7 +97,7 @@ class _AttemptsPageState extends State<AttemptsPage> {
                           borderRadius: BorderRadius.circular(10),
                         ),
                         child: Text(
-                          widget.attempts[index],
+                          'Attempt ${index + 1}',
                           style: const TextStyle(fontSize: 18, color: Colors.black),
                         ),
                       ),

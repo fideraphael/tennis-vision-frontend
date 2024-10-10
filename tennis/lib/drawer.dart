@@ -83,7 +83,6 @@ class AppDrawer extends StatelessWidget {
                         [115, 118, 122, 130],
                         [130, 135, 140, 145],
                       ],
-                      attempts: ['Attempt 1', 'Attempt 2', 'Attempt 3'],
                     ),
                   ),
                 );
