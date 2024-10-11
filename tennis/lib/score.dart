@@ -32,13 +32,12 @@ class _ProgressIndicatorExampleState extends State<ProgressIndicatorExample> wit
       vsync: this,
       duration: const Duration(seconds: 2),
     )..addListener(() {
-        if (controller.value >= widget.progress) { // Use the passed progress value
-          controller.stop();
-        }
-        setState(() {});
-      });
+      if (controller.value >= widget.progress) {
+        controller.stop();
+      }
+      setState(() {});
+    });
 
-    // Create a color animation from red to green.
     colorAnimation = TweenSequence<Color?>([
       TweenSequenceItem(
         tween: ColorTween(begin: Colors.red[900], end: Colors.yellow[600]),
@@ -61,32 +60,29 @@ class _ProgressIndicatorExampleState extends State<ProgressIndicatorExample> wit
 
   @override
   Widget build(BuildContext context) {
-    // Get screenWidth here
     final screenWidth = MediaQuery.of(context).size.width;
 
-    return Container( // Container to set the background
-      color: Colors.white, // Set the background color to white
-      padding: const EdgeInsets.all(20.0),
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: <Widget>[
-          Stack(
-            alignment: Alignment.center,
-            children: [
-              CircularProgressIndicator(
-                valueColor: AlwaysStoppedAnimation<Color?>(colorAnimation.value),
-                value: controller.value, // Progress value
-                semanticsLabel: 'Circular progress indicator',
+    return SizedBox(
+      width: screenWidth * 0.15, // Adjust width
+      height: screenWidth * 0.15, // Adjust height for a square shape
+      child: Container(
+        color: Colors.white, // Background color
+        child: Stack(
+          alignment: Alignment.center,
+          children: [
+            CircularProgressIndicator(
+              valueColor: AlwaysStoppedAnimation<Color?>(colorAnimation.value),
+              value: controller.value, // Progress value
+              semanticsLabel: 'Circular progress indicator',
+            ),
+            Text(
+              '${(controller.value * 100).toStringAsFixed(1)}%',
+              style: TextStyle(
+                fontSize: screenWidth * 0.025, // Responsive font size
               ),
-              Text(
-                '${(controller.value * 100).toStringAsFixed(1)}%',
-                style: TextStyle(
-                  fontSize: screenWidth * 0.03, // Responsive font size
-                ),
-              ),
-            ],
-          ),
-        ],
+            ),
+          ],
+        ),
       ),
     );
   }

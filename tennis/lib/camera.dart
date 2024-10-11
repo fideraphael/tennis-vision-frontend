@@ -1,7 +1,6 @@
 import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_camera/flutter_camera.dart';
-import 'drawer.dart';
 
 class CameraPage extends StatefulWidget {
   const CameraPage({Key? key}) : super(key: key);
@@ -17,7 +16,6 @@ class _CameraPageState extends State<CameraPage> {
       appBar: AppBar(
         title: const Text('Camera'),
       ),
-      drawer: const AppDrawer(), // Add the AppDrawer here
       body: FlutterCamera(
         color: Colors.amber,
         onImageCaptured: (value) {

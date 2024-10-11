@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'models/session.dart'; // Import the enhanced Session model
-import 'drawer.dart';
+import 'attempts.dart'; // Import AttemptsPage
 
 class SessionPage extends StatefulWidget {
   @override
@@ -39,6 +39,19 @@ class _SessionPageState extends State<SessionPage> {
     _loadSessions();
   }
 
+  // Method to navigate to the AttemptsPage
+  void _navigateToAttempts(BuildContext context, List<double> serveScores, List<int> velocities) {
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (context) => AttemptsPage(
+          allServeScores: [serveScores],  // Pass serve scores
+          allVelocities: [velocities.map((v) => v.toDouble()).toList()],  // Convert int to double
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final screenWidth = MediaQuery.of(context).size.width;
@@ -52,7 +65,6 @@ class _SessionPageState extends State<SessionPage> {
       appBar: AppBar(
         title: const Text('Sessions'),
       ),
-      drawer: const AppDrawer(),
       body: Column(
         children: [
           Expanded(
@@ -74,58 +86,67 @@ class _SessionPageState extends State<SessionPage> {
                       child: Column(
                         children: [
                           for (var session in sessions)
-                            Container(
-                              width: sessionWidth,
-                              height: sessionHeight,
-                              margin: const EdgeInsets.only(bottom: 20),
-                              decoration: BoxDecoration(
-                                color: Colors.white,
-                                borderRadius: BorderRadius.circular(10),
-                                boxShadow: const [
-                                  BoxShadow(
-                                    color: Colors.black26,
-                                    blurRadius: 6.0,
-                                    offset: Offset(0, 2),
-                                  ),
-                                ],
-                              ),
-                              child: Padding(
-                                padding: const EdgeInsets.all(16.0),
-                                child: Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Text(
-                                      'Session ${session.id}',
-                                      style: const TextStyle(
-                                        fontSize: 18.0,
-                                        fontWeight: FontWeight.bold,
-                                        color: Color(0xff505446),
-                                      ),
-                                    ),
-                                    const SizedBox(height: 8.0),
-                                    Text(
-                                      session.sessionReview,
-                                      style: const TextStyle(
-                                        fontSize: 14.0,
-                                        color: Colors.grey,
-                                      ),
-                                    ),
-                                    const SizedBox(height: 8.0),
-                                    Row(
-                                      mainAxisAlignment:
-                                          MainAxisAlignment.spaceBetween,
-                                      children: [
-                                        Text(
-                                          'Avg. Score: ${session.averageServeScore}',
-                                          style: const TextStyle(fontSize: 14),
-                                        ),
-                                        Text(
-                                          'Avg. Velocity: ${session.averageVelocity} km/h',
-                                          style: const TextStyle(fontSize: 14),
-                                        ),
-                                      ],
+                            GestureDetector(  // Makes the container clickable
+                              onTap: () {
+                                // Navigate to the AttemptsPage, passing sample data
+                                _navigateToAttempts(
+                                  context,
+                                  [5.0, 6.2, 4.8, 7.1],  // Example serve scores, replace with real data
+                                  [120, 130, 125, 140],   // Example velocities, replace with real data
+                                );
+                              },
+                              child: Container(
+                                width: sessionWidth,
+                                height: sessionHeight,
+                                margin: const EdgeInsets.only(bottom: 20),
+                                decoration: BoxDecoration(
+                                  color: Colors.white,
+                                  borderRadius: BorderRadius.circular(10),
+                                  boxShadow: const [
+                                    BoxShadow(
+                                      color: Colors.black26,
+                                      blurRadius: 6.0,
+                                      offset: Offset(0, 2),
                                     ),
                                   ],
+                                ),
+                                child: Padding(
+                                  padding: const EdgeInsets.all(16.0),
+                                  child: Column(
+                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    children: [
+                                      Text(
+                                        'Session ${session.id}',
+                                        style: const TextStyle(
+                                          fontSize: 18.0,
+                                          fontWeight: FontWeight.bold,
+                                          color: Color(0xff505446),
+                                        ),
+                                      ),
+                                      const SizedBox(height: 8.0),
+                                      Text(
+                                        session.sessionReview ?? 'No Review',
+                                        style: const TextStyle(
+                                          fontSize: 14.0,
+                                          color: Colors.grey,
+                                        ),
+                                      ),
+                                      const SizedBox(height: 8.0),
+                                      Row(
+                                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                        children: [
+                                          Text(
+                                            'Avg. Score: ${session.averageServeScore ?? 'N/A'}',
+                                            style: const TextStyle(fontSize: 14),
+                                          ),
+                                          Text(
+                                            'Avg. Velocity: ${session.averageVelocity ?? 'N/A'} km/h',
+                                            style: const TextStyle(fontSize: 14),
+                                          ),
+                                        ],
+                                      ),
+                                    ],
+                                  ),
                                 ),
                               ),
                             ),
@@ -140,8 +161,8 @@ class _SessionPageState extends State<SessionPage> {
 
           // Button at the bottom, now inserts a session into the database
           Container(
-            color: const Color(0xFFD0E4C0), // Match session list background
-            width: double.infinity, // Make sure it spans the width of the screen
+            color: const Color(0xFFD0E4C0),
+            width: double.infinity,
             padding: const EdgeInsets.all(10),
             child: ElevatedButton(
               onPressed: () async {
@@ -149,7 +170,7 @@ class _SessionPageState extends State<SessionPage> {
                 await _addNewSession();
               },
               style: ElevatedButton.styleFrom(
-                backgroundColor: const Color(0xff505446), // Darker button color
+                backgroundColor: const Color(0xff505446),
                 shape: const StadiumBorder(),
                 minimumSize: const Size(260, 50),
               ),

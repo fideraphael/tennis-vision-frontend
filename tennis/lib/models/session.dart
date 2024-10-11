@@ -1,5 +1,6 @@
 import 'package:sqflite/sqflite.dart';
-import '../services/db_helper.dart';  // Import your DatabaseHelper class
+import '../services/db_helper.dart'; // Import your DatabaseHelper class
+import '../attempts.dart';
 
 class Session {
   final int? id; // Nullable id
@@ -8,7 +9,7 @@ class Session {
   final int? averageVelocity;
 
   Session({
-    this.id,  // id is nullable for new records
+    this.id, // id is nullable for new records
     required this.sessionReview,
     required this.averageServeScore,
     required this.averageVelocity,
@@ -26,7 +27,7 @@ class Session {
       // Only include the 'id' when updating an existing record
       map['id'] = id!;
     }
-    
+
     return map;
   }
 
@@ -37,6 +38,7 @@ class Session {
       sessionReview: map['session_review'],
       averageServeScore: map['average_serve_score'],
       averageVelocity: map['average_velocity'],
+      
     );
   }
 
@@ -62,4 +64,6 @@ class Session {
       await db.update('sessions', toMap(), where: 'id = ?', whereArgs: [id]);
     }
   }
+
+  
 }
