@@ -41,7 +41,7 @@ class MyHomePage extends StatelessWidget {
       drawer: const AppDrawer(),
       body: Center(
         child: Text(
-          'Hello, World!',
+          'Tennis App',
           style: TextStyle(fontSize: 24),
         ),
       ),
@@ -58,17 +58,17 @@ class MyHomePage extends StatelessWidget {
             child: Icon(Icons.camera_alt),
             tooltip: 'Go to Camera',
           ),
-          SizedBox(height: 10),
-          FloatingActionButton(
-            heroTag: 'feedbackButton',
-            onPressed: () {
-              // Navigate to FeedbackPage
-              Navigator.push(
-                  context, MaterialPageRoute(builder: (context) => const FeedbackPage()));
-            },
-            child: Icon(Icons.feedback),
-            tooltip: 'Go to Feedback',
-          ),
+          // SizedBox(height: 10),
+          // FloatingActionButton(
+          //   heroTag: 'feedbackButton',
+          //   onPressed: () {
+          //     // Navigate to FeedbackPage
+          //     Navigator.push(
+          //         context, MaterialPageRoute(builder: (context) => const FeedbackPage()));
+          //   },
+          //   child: Icon(Icons.feedback),
+          //   tooltip: 'Go to Feedback',
+          // ),
           SizedBox(height: 10),
           FloatingActionButton(
             heroTag: 'sessionButton',

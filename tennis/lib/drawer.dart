@@ -5,6 +5,7 @@ import 'camera.dart';
 import 'feedback.dart';
 import 'session.dart';
 import 'full_report.dart';
+import 'attempts.dart';
 
 class AppDrawer extends StatelessWidget {
   const AppDrawer({super.key});
@@ -38,15 +39,15 @@ class AppDrawer extends StatelessWidget {
               );
             },
           ),
-          ListTile(
-            title: const Text('Feedback'),
-            onTap: () {
-              Navigator.pushReplacement(
-                context,
-                MaterialPageRoute(builder: (context) => const FeedbackPage()),
-              );
-            },
-          ),
+          // ListTile(
+          //   title: const Text('Feedback'),
+          //   onTap: () {
+          //     Navigator.pushReplacement(
+          //       context,
+          //       MaterialPageRoute(builder: (context) => const FeedbackPage()),
+          //     );
+          //   },
+          // ),
           ListTile(
             title: const Text('Sessions'),
             onTap: () {
@@ -65,6 +66,24 @@ class AppDrawer extends StatelessWidget {
                );
              }
           ),
+          ListTile(
+              title: Text('Attempts'),
+              onTap: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => AttemptsPage(
+                      allServeScores: [
+                        [5.0, 6.2, 4.8, 7.1]
+                      ],
+                      allVelocities: [
+                        [120, 130, 125, 140]
+                      ],
+                    ),
+                  ),
+                );
+              },
+            ),
         ],
       ),
     );
