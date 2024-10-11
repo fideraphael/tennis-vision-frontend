@@ -154,20 +154,19 @@ class _SessionPageState extends State<SessionPage> {
                                         ),
                                       ),
                                       // Add Progress Indicators here
-                                      // if (session.averageServeScore != null || session.averageVelocity != null)
-                                        Row(
-                                          mainAxisAlignment: MainAxisAlignment.center,
-                                          children: [
-                                            if (session.averageServeScore != null)
-                                              score.ProgressIndicator(
-                                                progress: (session.averageServeScore ?? 0) / 10, // Assuming max score is 10
-                                              ),
-                                            if (session.averageVelocity != null)
-                                              score.ProgressIndicator(
-                                                progress: (session.averageVelocity ?? 0) / 200, // Assuming max velocity is 200 km/h
-                                              ),
-                                          ],
-                                        ),
+                                      Row(
+                                        mainAxisAlignment: MainAxisAlignment.center,
+                                        children: [
+                                          if (session.averageServeScore != null)
+                                            score.ProgressIndicator(
+                                              progress: (session.averageServeScore ?? 0) / 10, // Assuming max score is 10
+                                            ),
+                                          if (session.averageVelocity != null)
+                                            score.ProgressIndicator(
+                                              progress: (session.averageVelocity ?? 0) / 200, // Assuming max velocity is 200 km/h
+                                            ),
+                                        ],
+                                      ),
                                     ],
                                   ),
                                 ),
