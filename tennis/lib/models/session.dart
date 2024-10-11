@@ -1,18 +1,17 @@
 import 'package:sqflite/sqflite.dart';
 import '../services/db_helper.dart'; // Import your DatabaseHelper class
-import '../attempts.dart';
 
 class Session {
   final int? id; // Nullable id
   final String sessionReview;
-  final int? averageServeScore;
-  final int? averageVelocity;
+  final double? averageServeScore; // Changed to double
+  final double? averageVelocity; // Changed to double
 
   Session({
     this.id, // id is nullable for new records
     required this.sessionReview,
-    required this.averageServeScore,
-    required this.averageVelocity,
+    this.averageServeScore, // Keep as nullable
+    this.averageVelocity, // Keep as nullable
   });
 
   // Convert a Session object into a Map (for inserting into SQLite)
@@ -36,9 +35,8 @@ class Session {
     return Session(
       id: map['id'],
       sessionReview: map['session_review'],
-      averageServeScore: map['average_serve_score'],
-      averageVelocity: map['average_velocity'],
-      
+      averageServeScore: map['average_serve_score']?.toDouble(), // Ensure this is a double
+      averageVelocity: map['average_velocity']?.toDouble(), // Ensure this is a double
     );
   }
 
@@ -64,6 +62,4 @@ class Session {
       await db.update('sessions', toMap(), where: 'id = ?', whereArgs: [id]);
     }
   }
-
-  
 }

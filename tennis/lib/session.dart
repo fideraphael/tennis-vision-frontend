@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'models/session.dart'; // Import the enhanced Session model
 import 'attempts.dart'; // Import AttemptsPage
+import 'score.dart' as score; // Import your score module with ProgressIndicator
 
 class SessionPage extends StatefulWidget {
   @override
@@ -31,10 +32,10 @@ class _SessionPageState extends State<SessionPage> {
       averageServeScore: null,
       averageVelocity: null,
     );
-    
+
     // Save the new session to the database
     await newSession.save();
-    
+
     // Reload the list of sessions after insertion
     _loadSessions();
   }
@@ -112,39 +113,61 @@ class _SessionPageState extends State<SessionPage> {
                                 ),
                                 child: Padding(
                                   padding: const EdgeInsets.all(16.0),
-                                  child: Column(
-                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                  child: Row(
+                                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                     children: [
-                                      Text(
-                                        'Session ${session.id}',
-                                        style: const TextStyle(
-                                          fontSize: 18.0,
-                                          fontWeight: FontWeight.bold,
-                                          color: Color(0xff505446),
+                                      Expanded(
+                                        child: Column(
+                                          crossAxisAlignment: CrossAxisAlignment.start,
+                                          children: [
+                                            Text(
+                                              'Session ${session.id}',
+                                              style: const TextStyle(
+                                                fontSize: 18.0,
+                                                fontWeight: FontWeight.bold,
+                                                color: Color(0xff505446),
+                                              ),
+                                            ),
+                                            const SizedBox(height: 8.0),
+                                            Text(
+                                              session.sessionReview,
+                                              style: const TextStyle(
+                                                fontSize: 14.0,
+                                                color: Colors.grey,
+                                              ),
+                                            ),
+                                            // const SizedBox(height: 8.0),
+                                            // Row(
+                                            //   mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                            //   children: [
+                                            //     Text(
+                                            //       'Avg. Score: ${session.averageServeScore?.toString() ?? 'N/A'}',
+                                            //       style: const TextStyle(fontSize: 14),
+                                            //     ),
+                                            //     Text(
+                                            //       'Avg. Velocity: ${session.averageVelocity?.toString() ?? 'N/A'} km/h',
+                                            //       style: const TextStyle(fontSize: 14),
+                                            //     ),
+                                            //   ],
+                                            // ),
+                                          ],
                                         ),
                                       ),
-                                      const SizedBox(height: 8.0),
-                                      Text(
-                                        session.sessionReview ?? 'No Review',
-                                        style: const TextStyle(
-                                          fontSize: 14.0,
-                                          color: Colors.grey,
+                                      // Add Progress Indicators here
+                                      // if (session.averageServeScore != null || session.averageVelocity != null)
+                                        Row(
+                                          mainAxisAlignment: MainAxisAlignment.center,
+                                          children: [
+                                            if (session.averageServeScore != null)
+                                              score.ProgressIndicator(
+                                                progress: (session.averageServeScore ?? 0) / 10, // Assuming max score is 10
+                                              ),
+                                            if (session.averageVelocity != null)
+                                              score.ProgressIndicator(
+                                                progress: (session.averageVelocity ?? 0) / 200, // Assuming max velocity is 200 km/h
+                                              ),
+                                          ],
                                         ),
-                                      ),
-                                      const SizedBox(height: 8.0),
-                                      Row(
-                                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                        children: [
-                                          Text(
-                                            'Avg. Score: ${session.averageServeScore ?? 'N/A'}',
-                                            style: const TextStyle(fontSize: 14),
-                                          ),
-                                          Text(
-                                            'Avg. Velocity: ${session.averageVelocity ?? 'N/A'} km/h',
-                                            style: const TextStyle(fontSize: 14),
-                                          ),
-                                        ],
-                                      ),
                                     ],
                                   ),
                                 ),
