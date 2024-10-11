@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'drawer.dart';
 
 class FullReportPage extends StatelessWidget {
   @override
@@ -11,7 +10,6 @@ class FullReportPage extends StatelessWidget {
       appBar: AppBar(
               title: const Text('Full Report'),
             ),
-            drawer: const AppDrawer(),
       body: Container(
         width: screenWidth,
         height: screenHeight,

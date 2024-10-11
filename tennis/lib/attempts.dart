@@ -1,7 +1,7 @@
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
-import 'drawer.dart';
 import 'feedback.dart';
+import 'camera.dart';
 
 class AttemptsPage extends StatefulWidget {
   final List<List<double>> allServeScores;
@@ -40,7 +40,6 @@ class _AttemptsPageState extends State<AttemptsPage> {
       appBar: AppBar(
         title: const Text("Attempts"),
       ),
-      drawer: const AppDrawer(),
       backgroundColor: Colors.blueGrey[900],
       body: Padding(
         padding: const EdgeInsets.all(16.0),
@@ -121,6 +120,16 @@ class _AttemptsPageState extends State<AttemptsPage> {
             ),
           ],
         ),
+      ),
+      floatingActionButton: FloatingActionButton(
+        heroTag: 'cameraButtonInAttempts',
+        onPressed: () {
+          // Navigate to CameraPage
+          Navigator.push(
+              context, MaterialPageRoute(builder: (context) => const CameraPage()));
+        },
+        child: Icon(Icons.camera_alt),
+        tooltip: 'Go to Camera',
       ),
     );
   }

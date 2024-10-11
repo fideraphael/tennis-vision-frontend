@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'full_report.dart';
-import 'drawer.dart';
 
 class FeedbackPage extends StatefulWidget {
   final double serveScore;
@@ -23,7 +22,6 @@ class _FeedbackPageState extends State<FeedbackPage> {
       appBar: AppBar(
         title: const Text('Feedback', style: TextStyle(color: Colors.black)),
       ),
-      drawer: const AppDrawer(),
       body: SingleChildScrollView(
         child: Column(
           children: <Widget>[
