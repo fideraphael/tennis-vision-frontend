@@ -2,11 +2,13 @@ import 'package:flutter/material.dart';
 import 'full_report.dart';
 
 class FeedbackPage extends StatefulWidget {
+  final int attemptId;
   final double serveScore;
   final double velocity;
 
   const FeedbackPage({
     Key? key,
+    required this.attemptId,
     required this.serveScore,
     required this.velocity,
   }) : super(key: key);
@@ -75,8 +77,9 @@ class _FeedbackPageState extends State<FeedbackPage> {
                     onPressed: () {
                       // Navigate to Full Report Page
                       Navigator.push(
-                        context,
-                        MaterialPageRoute(builder: (context) => FullReportPage()),
+                        builder: (context) => FullReportPage(
+                          attemptId: widget.attemptId,
+                        ),
                       );
                     },
                     child: const Text('See Full Report'),

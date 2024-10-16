@@ -2,7 +2,7 @@ import 'dart:convert';
 import 'package:http/http.dart' as http;
 
 Future<void> startSession() async {
-  var url = Uri.parse('http://127.0.0.1:5000/start');
+  var url = Uri.parse('http://152.67.110.157:5000/start');
 
   var response = await http.get(url);
 

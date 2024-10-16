@@ -2,6 +2,7 @@ import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
 import 'feedback.dart';
 import 'camera.dart';
+import 'models/attempt.dart';
 
 class AttemptsPage extends StatefulWidget {
   final List<List<double>> allServeScores;
@@ -94,6 +95,7 @@ class _AttemptsPageState extends State<AttemptsPage> {
                         context,
                         MaterialPageRoute(
                           builder: (context) => FeedbackPage(
+                            attemptId: index,
                             serveScore: widget.allServeScores[0][index],  // Pass specific score
                             velocity: widget.allVelocities[0][index],  // Pass specific velocity
                           ),
