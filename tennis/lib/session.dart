@@ -131,20 +131,6 @@ void _navigateToAttempts(BuildContext context, int sessionId) {
                                                 color: Colors.grey,
                                               ),
                                             ),
-                                            // const SizedBox(height: 8.0),
-                                            // Row(
-                                            //   mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                            //   children: [
-                                            //     Text(
-                                            //       'Avg. Score: ${session.averageServeScore?.toString() ?? 'N/A'}',
-                                            //       style: const TextStyle(fontSize: 14),
-                                            //     ),
-                                            //     Text(
-                                            //       'Avg. Velocity: ${session.averageVelocity?.toString() ?? 'N/A'} km/h',
-                                            //       style: const TextStyle(fontSize: 14),
-                                            //     ),
-                                            //   ],
-                                            // ),
                                           ],
                                         ),
                                       ),

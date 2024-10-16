@@ -1,38 +1,47 @@
 import 'dart:convert';
+import 'dart:io';
 import 'package:http/http.dart' as http;
 
 class ApiService {
-  final String _baseUrl = 'http://152.67.110.157:5000/start'; // Replace with your server URL if deployed
+  final String _baseUrl = 'http://152.67.110.157:5000'; // Replace with your server URL if deployed
 
-  Future<Map<String, dynamic>> trackBall(String filePath) async {
-    final url = Uri.parse('$_baseUrl/balltrack/$filePath');
+  Future<void> startSession() async {
+    final url = Uri.parse('$_baseUrl/start');
 
     final response = await http.get(url);
 
+    // Check if the response is successful
     if (response.statusCode == 200) {
-      return jsonDecode(response.body);
+      print('Session started successfully');
     } else {
-      throw Exception('Failed to track ball');
+      throw Exception('Failed to start session');
     }
   }
 
-  Future<Map<String, dynamic>> sendServeData(Map<String, dynamic> serveData) async {
-    final url = Uri.parse('$_baseUrl/analyse_serve');
+  Future<Map<String, dynamic>> sendServeData(File videoFile) async {
+    // Start the session
+    final startResponse = await http.get(Uri.parse('$_baseUrl/start'));
+    if (startResponse.statusCode != 200) {
+      throw Exception('Failed to start session: ${startResponse.statusCode}');
+    }
 
-    // Send the POST request
-    final response = await http.post(
-      url,
-      headers: {
-        "Content-Type": "application/json"
-      },
-      body: jsonEncode(serveData),  // Convert the Dart map to JSON
-    );
+    final url = Uri.parse('$_baseUrl/analyse');
+    var request = http.MultipartRequest('POST', url);
+
+    // Attach the video file to the request
+    request.files.add(await http.MultipartFile.fromPath('file', videoFile.path));
+
+    // Send the request and wait for a response
+    final response = await request.send();
 
     // Check if the response is successful
     if (response.statusCode == 200) {
-      return jsonDecode(response.body);  // Decode the JSON response from the backend
+      // Decode the JSON response from the backend
+      final responseBody = await response.stream.bytesToString();
+      return jsonDecode(responseBody);
     } else {
-      throw Exception('Failed to send serve data');
+      print('Error: ${response.statusCode} ${await response.stream.bytesToString()}');
+      throw Exception('Failed to send serve data: ${response.statusCode}');
     }
   }
 }

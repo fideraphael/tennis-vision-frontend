@@ -2,15 +2,16 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'session.dart';
-import 'package:serious_python/serious_python.dart';
+import 'services/api_service.dart';
 
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  final apiService = ApiService();
   try {
-    await SeriousPython.run("app/app.zip", appFileName: "endpoint/endpoint.py");
+    await apiService.startSession(); // Call the method to start the session
   } catch (e) {
-    print("SeriousPython error: $e");
+    print('API initialization error: $e'); // Handle any errors here
   }
   runApp(MyApp());
 }

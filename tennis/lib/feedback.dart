@@ -2,14 +2,16 @@ import 'package:flutter/material.dart';
 import 'package:sqflite/sqflite.dart';
 import 'services/db_helper.dart';
 import 'full_report.dart';
-import '/models/attempt.dart';
+import 'models/attempt.dart';
 
 class FeedbackPage extends StatefulWidget {
-  final int attemptId;
+  final int attemptNumber;
+  final int sessionId;
 
   const FeedbackPage({
     Key? key,
-    required this.attemptId,
+    required this.attemptNumber,
+    required this.sessionId,
   }) : super(key: key);
 
   @override
@@ -31,8 +33,8 @@ class _FeedbackPageState extends State<FeedbackPage> {
     final db = await DatabaseHelper().database;
     List<Map<String, dynamic>> result = await db.query(
       'attempts',
-      where: 'id = ?',
-      whereArgs: [widget.attemptId],
+      where: 'session_id = ? AND attempt = ?',
+      whereArgs: [widget.sessionId, widget.attemptNumber],
     );
 
     if (result.isNotEmpty) {
@@ -105,8 +107,8 @@ class _FeedbackPageState extends State<FeedbackPage> {
                                   fontSize: 16, fontWeight: FontWeight.bold),
                             ),
                             const SizedBox(height: 8),
-                            const Text(
-                              'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.',
+                            Text(
+                              '${attempt!.immediateFeedback}',
                               textAlign: TextAlign.justify,
                             ),
                             const SizedBox(height: 24),
@@ -117,7 +119,8 @@ class _FeedbackPageState extends State<FeedbackPage> {
                                   context,
                                   MaterialPageRoute(
                                     builder: (context) => FullReportPage(
-                                      attemptId: widget.attemptId,
+                                      attemptNumber: widget.attemptNumber,
+                                      sessionId: widget.sessionId,
                                     ),
                                   ),
                                 );

@@ -1,7 +1,7 @@
 import '../services/db_helper.dart'; // Import your DatabaseHelper class
 
 class Attempt {
-  final int id;
+  final int? id;
   final int sessionId;
   final int attemptNumber;
   final List<String> fullReport;
@@ -29,12 +29,15 @@ class Attempt {
     required this.contactFrameValid,
   });
 
+  int get number => attemptNumber;
+  String get immediate_feedback => immediateFeedback;
+
   Map<String, dynamic> toMap() {
     return {
       'id': id,
       'session_id': sessionId,
       'attempt': attemptNumber,
-      'full_report': fullReport, 
+      'full_report': fullReport,
       'immediate_feedback': immediateFeedback,
       'serve_score': serveScore,
       'velocity': velocity,

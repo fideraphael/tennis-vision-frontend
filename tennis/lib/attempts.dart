@@ -32,7 +32,8 @@ class _AttemptsPageState extends State<AttemptsPage> {
   // Fetch attempts for the given sessionId
   void _loadAttempts() {
     setState(() {
-      _attemptsFuture = Attempt.fetchBySession(widget.sessionId);  // Fetch attempts for session
+      _attemptsFuture = Attempt.fetchBySession(
+          widget.sessionId); // Fetch attempts for session
     });
   }
 
@@ -114,7 +115,8 @@ class _AttemptsPageState extends State<AttemptsPage> {
                                     context,
                                     MaterialPageRoute(
                                       builder: (context) => FeedbackPage(
-                                        attemptId: attempts[index].id!,  // Use attempt ID
+                                        attemptNumber: attempts[index].number!,  // Use attempt Number
+                                        sessionId: widget.sessionId,
                                       ),
                                     ),
                                   );
@@ -148,9 +150,18 @@ class _AttemptsPageState extends State<AttemptsPage> {
       ),
       floatingActionButton: FloatingActionButton(
         heroTag: 'cameraButtonInAttempts',
-        onPressed: () {
+        onPressed: () async {
+          int currentAttemptNumber = currentAttemptIndex + 2;
           // Navigate to CameraPage
-          Navigator.push(context, MaterialPageRoute(builder: (context) => const CameraPage()));
+          Navigator.push(
+            context,
+            MaterialPageRoute(
+              builder: (context) => CameraPage(
+                attemptNumber: currentAttemptNumber, // Pass current attempt number
+                sessionId: widget.sessionId, // Pass session ID
+              ),
+            ),
+          );
         },
         child: Icon(Icons.camera_alt),
         tooltip: 'Go to Camera',
