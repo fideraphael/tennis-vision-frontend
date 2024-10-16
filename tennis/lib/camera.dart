@@ -1,7 +1,8 @@
 import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_camera/flutter_camera.dart';
-
+import 'models/attempt.dart';
+import 'feedback.dart';
 
 class CameraPage extends StatefulWidget {
   const CameraPage({Key? key}) : super(key: key);
@@ -62,8 +63,6 @@ class _CameraPageState extends State<CameraPage> {
             MaterialPageRoute(
               builder: (context) => FeedbackPage(
                 attemptId: newAttempt.id,
-                serveScore: newAttempt.serveScore,
-                velocity: newAttempt.velocity,
               ),
             ),
           );

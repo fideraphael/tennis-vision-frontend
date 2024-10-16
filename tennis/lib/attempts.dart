@@ -5,13 +5,11 @@ import 'camera.dart';
 import 'models/attempt.dart';
 
 class AttemptsPage extends StatefulWidget {
-  final List<List<double>> allServeScores;
-  final List<List<double>> allVelocities;
+  final int sessionId;  // Accept sessionId instead of passing lists
 
   const AttemptsPage({
     Key? key,
-    required this.allServeScores,
-    required this.allVelocities,
+    required this.sessionId,  // Require sessionId as input
   }) : super(key: key);
 
   @override
@@ -19,6 +17,8 @@ class AttemptsPage extends StatefulWidget {
 }
 
 class _AttemptsPageState extends State<AttemptsPage> {
+  late Future<List<Attempt>> _attemptsFuture; // Future to hold fetched attempts
+
   List<double> currentServeScores = [];
   List<double> currentVelocities = [];
   int currentAttemptIndex = 0;
@@ -26,20 +26,24 @@ class _AttemptsPageState extends State<AttemptsPage> {
   @override
   void initState() {
     super.initState();
-    if (widget.allServeScores.isNotEmpty) {
-      currentServeScores = widget.allServeScores[0];
-      currentVelocities = widget.allVelocities[0];
-    }
+    _loadAttempts(); // Load attempts for the given sessionId when the widget initializes
   }
 
-  // Count the number of attempts based on the number of data points in the first list
+  // Fetch attempts for the given sessionId
+  void _loadAttempts() {
+    setState(() {
+      _attemptsFuture = Attempt.fetchBySession(widget.sessionId);  // Fetch attempts for session
+    });
+  }
+
+  // Count the number of attempts based on the number of data points
   int get numberOfAttempts => currentServeScores.length;
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text("Attempts"),
+        title: Text("Attempts for Session ${widget.sessionId}"),  // Show sessionId in title
       ),
       backgroundColor: Colors.blueGrey[900],
       body: Padding(
@@ -47,78 +51,97 @@ class _AttemptsPageState extends State<AttemptsPage> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Expanded(
-              flex: 3,
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Expanded(
-                    child: _buildGraph(currentServeScores, "Serve Score"),
-                  ),
-                  const SizedBox(width: 16),
-                  Expanded(
-                    child: _buildGraph(currentVelocities, "Velocity"),
-                  ),
-                ],
-              ),
-            ),
-            const SizedBox(height: 16),
-            Container(
-              padding: const EdgeInsets.all(16),
-              decoration: BoxDecoration(
-                color: Colors.lightGreen[100],
-                borderRadius: BorderRadius.circular(10),
-              ),
-              child: const Center(
-                child: Text(
-                  "Review your attempts and adjust accordingly",
-                  style: TextStyle(fontSize: 18, color: Colors.black),
-                ),
-              ),
-            ),
-            const SizedBox(height: 16),
-            Expanded(
-              flex: 4,
-              child: ListView.builder(
-                itemCount: numberOfAttempts,
-                itemBuilder: (context, index) {
-                  return GestureDetector(
-                    onTap: () {
-                      setState(() {
-                        currentAttemptIndex = index;
-                        currentServeScores = widget.allServeScores[0];
-                        currentVelocities = widget.allVelocities[0];
-                      });
+            FutureBuilder<List<Attempt>>(
+              future: _attemptsFuture,  // Use the fetched attempts future
+              builder: (context, snapshot) {
+                if (snapshot.connectionState == ConnectionState.waiting) {
+                  return const Center(child: CircularProgressIndicator()); // Show loading spinner
+                } else if (snapshot.hasError) {
+                  return const Center(child: Text('Error loading attempts')); // Show error message
+                } else if (!snapshot.hasData || snapshot.data!.isEmpty) {
+                  return const Center(child: Text('No attempts found')); // Handle no attempts
+                } else {
+                  final attempts = snapshot.data!;
+                  currentServeScores = attempts.map((a) => a.serveScore ?? 0.0).toList();
+                  currentVelocities = attempts.map((a) => a.velocity?.toDouble() ?? 0.0).toList();
 
-                      // Navigate to FeedbackPage on tap with data specific to each attempt
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (context) => FeedbackPage(
-                            attemptId: index,
-                            serveScore: widget.allServeScores[0][index],  // Pass specific score
-                            velocity: widget.allVelocities[0][index],  // Pass specific velocity
+                  return Expanded(
+                    child: Column(
+                      children: [
+                        Expanded(
+                          flex: 3,
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              Expanded(
+                                child: _buildGraph(currentServeScores, "Serve Score"),
+                              ),
+                              const SizedBox(width: 16),
+                              Expanded(
+                                child: _buildGraph(currentVelocities, "Velocity"),
+                              ),
+                            ],
                           ),
                         ),
-                      );
-                    },
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(vertical: 8.0),
-                      child: Container(
-                        padding: const EdgeInsets.all(16),
-                        decoration: BoxDecoration(
-                          color: Colors.lightGreen[100],
-                          borderRadius: BorderRadius.circular(10),
+                        const SizedBox(height: 16),
+                        Container(
+                          padding: const EdgeInsets.all(16),
+                          decoration: BoxDecoration(
+                            color: Colors.lightGreen[100],
+                            borderRadius: BorderRadius.circular(10),
+                          ),
+                          child: const Center(
+                            child: Text(
+                              "Review your attempts and adjust accordingly",
+                              style: TextStyle(fontSize: 18, color: Colors.black),
+                            ),
+                          ),
                         ),
-                        child: Text(
-                          'Attempt ${index + 1}',
-                          style: const TextStyle(fontSize: 18, color: Colors.black),
+                        const SizedBox(height: 16),
+                        Expanded(
+                          flex: 4,
+                          child: ListView.builder(
+                            itemCount: numberOfAttempts,
+                            itemBuilder: (context, index) {
+                              return GestureDetector(
+                                onTap: () {
+                                  setState(() {
+                                    currentAttemptIndex = index;
+                                  });
+
+                                  // Navigate to FeedbackPage on tap with data specific to each attempt
+                                  Navigator.push(
+                                    context,
+                                    MaterialPageRoute(
+                                      builder: (context) => FeedbackPage(
+                                        attemptId: attempts[index].id!,  // Use attempt ID
+                                      ),
+                                    ),
+                                  );
+                                },
+                                child: Padding(
+                                  padding: const EdgeInsets.symmetric(vertical: 8.0),
+                                  child: Container(
+                                    padding: const EdgeInsets.all(16),
+                                    decoration: BoxDecoration(
+                                      color: Colors.lightGreen[100],
+                                      borderRadius: BorderRadius.circular(10),
+                                    ),
+                                    child: Text(
+                                      'Attempt ${index + 1}',
+                                      style: const TextStyle(fontSize: 18, color: Colors.black),
+                                    ),
+                                  ),
+                                ),
+                              );
+                            },
+                          ),
                         ),
-                      ),
+                      ],
                     ),
                   );
-                },
-              ),
+                }
+              },
             ),
           ],
         ),
@@ -127,8 +150,7 @@ class _AttemptsPageState extends State<AttemptsPage> {
         heroTag: 'cameraButtonInAttempts',
         onPressed: () {
           // Navigate to CameraPage
-          Navigator.push(
-              context, MaterialPageRoute(builder: (context) => const CameraPage()));
+          Navigator.push(context, MaterialPageRoute(builder: (context) => const CameraPage()));
         },
         child: Icon(Icons.camera_alt),
         tooltip: 'Go to Camera',

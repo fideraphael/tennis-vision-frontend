@@ -1,3 +1,5 @@
+import '../services/db_helper.dart'; // Import your DatabaseHelper class
+
 class Attempt {
   final int id;
   final int sessionId;
@@ -59,5 +61,18 @@ class Attempt {
       cockingFrameValid: map['cocking_frame_valid'] == 1,
       contactFrameValid: map['contact_frame_valid'] == 1,
     );
+  }
+    // Method to fetch attempts by sessionId
+  static Future<List<Attempt>> fetchBySession(int sessionId) async {
+    final db = await DatabaseHelper().database;
+    final List<Map<String, dynamic>> maps = await db.query(
+      'attempts',
+      where: 'session_id = ?',
+      whereArgs: [sessionId],
+    );
+
+    return List.generate(maps.length, (i) {
+      return Attempt.fromMap(maps[i]);
+    });
   }
 }

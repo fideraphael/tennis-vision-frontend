@@ -40,18 +40,17 @@ class _SessionPageState extends State<SessionPage> {
     _loadSessions();
   }
 
-  // Method to navigate to the AttemptsPage
-  void _navigateToAttempts(BuildContext context, List<double> serveScores, List<int> velocities) {
-    Navigator.push(
-      context,
-      MaterialPageRoute(
-        builder: (context) => AttemptsPage(
-          allServeScores: [serveScores],  // Pass serve scores
-          allVelocities: [velocities.map((v) => v.toDouble()).toList()],  // Convert int to double
-        ),
+void _navigateToAttempts(BuildContext context, int sessionId) {
+  Navigator.push(
+    context,
+    MaterialPageRoute(
+      builder: (context) => AttemptsPage(
+        sessionId: sessionId,  // Pass sessionId instead of serveScores and velocities
       ),
-    );
-  }
+    ),
+  );
+}
+
 
   @override
   Widget build(BuildContext context) {
@@ -90,11 +89,7 @@ class _SessionPageState extends State<SessionPage> {
                             GestureDetector(  // Makes the container clickable
                               onTap: () {
                                 // Navigate to the AttemptsPage, passing sample data
-                                _navigateToAttempts(
-                                  context,
-                                  [5.0, 6.2, 4.8, 7.1],  // Example serve scores, replace with real data
-                                  [120, 130, 125, 140],   // Example velocities, replace with real data
-                                );
+                                _navigateToAttempts(context, session.id!);
                               },
                               child: Container(
                                 width: sessionWidth,
