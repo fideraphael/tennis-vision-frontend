@@ -1,4 +1,3 @@
-import 'dart:convert';
 import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_camera/flutter_camera.dart';
@@ -6,7 +5,6 @@ import 'models/attempt.dart';
 import 'feedback.dart';
 import 'services/api_service.dart';
 import 'services/db_helper.dart';
-import 'dart:developer';
 
 class CameraPage extends StatefulWidget {
   final int attemptNumber;
@@ -27,7 +25,7 @@ class _CameraPageState extends State<CameraPage> {
   late String
       sessionUUID; // This is the sessionUUID generated when the session starts
   final String videoPath =
-      "/data/data/com.example.tennis/cache/REC2798457213813591287.mp4"; // Path to the video
+      "/data/data/com.example.tennis/cache/Serve_Side1.mp4"; // Path to the video
   bool isSessionStarted =
       false; // This flag will track whether sessionUUID is ready
 
@@ -179,6 +177,23 @@ class _CameraPageState extends State<CameraPage> {
                   loadFrameValid: response['load_frame_valid'] ?? false,
                   cockingFrameValid: response['cocking_frame_valid'] ?? false,
                   contactFrameValid: response['contact_frame_valid'] ?? false,
+                );
+
+                await DatabaseHelper().insertAttempt(newAttempt);
+
+                // End the session after analysis
+                await _endSession();
+
+                // Navigate to FeedbackPage with the sessionId and attemptNumber
+                Navigator.pushReplacement(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => FeedbackPage(
+                      attemptNumber: widget.attemptNumber,
+                      sessionId:
+                      widget.sessionId, // Keep the passed sessionId for feedback
+                    ),
+                  ),
                 );
               },
             ),

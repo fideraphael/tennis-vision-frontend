@@ -28,7 +28,7 @@ class _SessionPageState extends State<SessionPage> {
   Future<void> _addNewSession() async {
     final newSession = Session(
       id: null,  // Auto-incremented by SQLite
-      sessionReview: "No attempts yet",
+      sessionReview: "",
       averageServeScore: null,
       averageVelocity: null,
     );

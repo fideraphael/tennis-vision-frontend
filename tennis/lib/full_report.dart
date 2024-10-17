@@ -91,60 +91,83 @@ class FullReportPage extends StatelessWidget {
                   ),
                 ),
 
-                // Display the full report as a list of strings with images
+                // Display the full report as a list of strings with alternating images
                 for (var i = 0; i < fullReportList.length; i++)
                   Padding(
                     padding: const EdgeInsets.symmetric(vertical: 10.0, horizontal: 16.0),
                     child: Row(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        // Display an image next to the text
-                        Container(
-                          width: 50,
-                          height: 50,
-                          decoration: BoxDecoration(
-                            image: DecorationImage(
-                              image: AssetImage(imagePaths[i % imagePaths.length]), // Loop through images
-                              fit: BoxFit.cover,
-                            ),
-                            borderRadius: const BorderRadius.all(Radius.circular(8)),
-                          ),
-                        ),
-                        const SizedBox(width: 10), // Space between image and text
-
-                        // Display the report string inside a container
-                        Expanded(
-                          child: Container(
-                            padding: const EdgeInsets.all(12),
+                        // Alternate image and text based on the index (even or odd)
+                        if (i % 2 == 0) ...[
+                          // Image first
+                          Container(
+                            width: 50,
+                            height: 50,
                             decoration: BoxDecoration(
-                              color: Colors.white.withOpacity(0.1),
-                              borderRadius: BorderRadius.circular(10),
+                              image: DecorationImage(
+                                image: AssetImage(imagePaths[i % imagePaths.length]), // Loop through images
+                                fit: BoxFit.cover,
+                              ),
+                              borderRadius: const BorderRadius.all(Radius.circular(8)),
                             ),
-                            child: Text(
-                              fullReportList[i].trim(), // Ensure no extra whitespace
-                              style: const TextStyle(
-                                color: Colors.white,
-                                fontSize: 14,
+                          ),
+                          const SizedBox(width: 10), // Space between image and text
+
+                          // Text next
+                          Expanded(
+                            child: Container(
+                              padding: const EdgeInsets.all(12),
+                              decoration: BoxDecoration(
+                                color: Colors.white.withOpacity(0.1),
+                                borderRadius: BorderRadius.circular(10),
+                              ),
+                              child: Text(
+                                fullReportList[i].trim(), // Ensure no extra whitespace
+                                style: const TextStyle(
+                                  color: Colors.white,
+                                  fontSize: 14,
+                                ),
                               ),
                             ),
                           ),
-                        ),
+                        ] else ...[
+                          // Text first
+                          Expanded(
+                            child: Container(
+                              padding: const EdgeInsets.all(12),
+                              decoration: BoxDecoration(
+                                color: Colors.white.withOpacity(0.1),
+                                borderRadius: BorderRadius.circular(10),
+                              ),
+                              child: Text(
+                                fullReportList[i].trim(), // Ensure no extra whitespace
+                                style: const TextStyle(
+                                  color: Colors.white,
+                                  fontSize: 14,
+                                ),
+                              ),
+                            ),
+                          ),
+
+                          const SizedBox(width: 10), // Space between text and image
+
+                          // Image next
+                          Container(
+                            width: 50,
+                            height: 50,
+                            decoration: BoxDecoration(
+                              image: DecorationImage(
+                                image: AssetImage(imagePaths[i % imagePaths.length]), // Loop through images
+                                fit: BoxFit.cover,
+                              ),
+                              borderRadius: const BorderRadius.all(Radius.circular(8)),
+                            ),
+                          ),
+                        ],
                       ],
                     ),
                   ),
-
-                // Display immediate feedback
-                Padding(
-                  padding: const EdgeInsets.all(16.0),
-                  child: Text(
-                    'Immediate Feedback:\n${attempt.immediateFeedback}',
-                    style: const TextStyle(
-                      color: Colors.white,
-                      fontSize: 16,
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
-                ),
               ],
             ),
           );
