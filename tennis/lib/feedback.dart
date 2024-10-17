@@ -68,8 +68,8 @@ class _FeedbackPageState extends State<FeedbackPage> {
                             width: double.infinity,
                             height: 250,
                             color: Colors.green[200],
-                            child: Image.network(
-                              'https://via.placeholder.com/350x150',
+                            child: Image.asset(
+                              'assets/good.png',
                               fit: BoxFit.cover,
                             ),
                           ),
@@ -91,7 +91,7 @@ class _FeedbackPageState extends State<FeedbackPage> {
                                 ScoreIndicator(
                                   title: 'Serve Score',
                                   value:
-                                      '${attempt!.serveScore.toStringAsFixed(1)}', // Show score with 1 decimal
+                                      attempt!.serveScore.toStringAsFixed(1), // Show score with 1 decimal
                                 ),
                                 ScoreIndicator(
                                   title: 'Ball Speed',
@@ -108,7 +108,7 @@ class _FeedbackPageState extends State<FeedbackPage> {
                             ),
                             const SizedBox(height: 8),
                             Text(
-                              '${attempt!.immediateFeedback}',
+                              attempt!.immediateFeedback,
                               textAlign: TextAlign.justify,
                             ),
                             const SizedBox(height: 24),
@@ -125,10 +125,10 @@ class _FeedbackPageState extends State<FeedbackPage> {
                                   ),
                                 );
                               },
-                              child: const Text('See Full Report'),
                               style: ElevatedButton.styleFrom(
                                 minimumSize: const Size(double.infinity, 50),
                               ),
+                              child: const Text('See Full Report'),
                             )
                           ],
                         ),

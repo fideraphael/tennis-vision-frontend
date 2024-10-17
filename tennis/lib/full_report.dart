@@ -14,7 +14,6 @@ class FullReportPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final screenWidth = MediaQuery.of(context).size.width;
-    final screenHeight = MediaQuery.of(context).size.height;
 
     return Scaffold(
       appBar: AppBar(
@@ -31,14 +30,14 @@ class FullReportPage extends StatelessWidget {
             return const Center(child: Text('No reports found.'));
           }
 
-          // Find the specific attempt using the attempt number
+          // Find the specific attempt using sessionId and attemptNumber
           final attempt = snapshot.data!.firstWhere(
-                (a) => a.attemptNumber == attemptNumber,
+                (a) => a.sessionId == sessionId && a.attemptNumber == attemptNumber,
             orElse: () => Attempt(
-              id: 0, // Provide a default value
+              id: 0,
               sessionId: sessionId,
               attemptNumber: attemptNumber,
-              fullReport: '', // Changed to string
+              fullReport: '',
               immediateFeedback: 'No feedback available',
               serveScore: 0.0,
               velocity: 0.0,
@@ -50,21 +49,41 @@ class FullReportPage extends StatelessWidget {
             ),
           );
 
+          // Split the fullReport string by ";"
+          final fullReportList = attempt.fullReport.split(';');
+
+          // List of image paths corresponding to the fullReport items
+          final imagePaths = [
+            'assets/Release/release1.png',
+            'assets/Release/release2.png',
+            'assets/Cocking/cocking1.png',
+            'assets/Cocking/cocking2.png',
+            'assets/Cocking/cocking3.png',
+            'assets/Cocking/cocking4.png',
+            'assets/Loading/loading1.png',
+            'assets/Loading/loading2.png',
+            'assets/Loading/loading3.png',
+            'assets/Loading/loading4.png',
+            'assets/Contact/contact1.png',
+            'assets/Contact/contact2.png',
+            'assets/Contact/contact3.png',
+            'assets/Contact/contact4.png',
+          ];
+
           return Container(
             width: screenWidth,
-            height: screenHeight,
             decoration: const BoxDecoration(color: Color(0xFF314D65)),
-            child: Column(
+            child: ListView(
               children: [
                 // Image at the top with rounded corners
                 Padding(
                   padding: const EdgeInsets.all(16.0),
                   child: Container(
                     width: screenWidth * 0.9,
-                    height: screenHeight * 0.3,
+                    height: 200, // Adjust height as necessary
                     decoration: BoxDecoration(
                       image: const DecorationImage(
-                        image: NetworkImage("https://via.placeholder.com/346x212"),
+                        image: AssetImage('assets/bad.png'),
                         fit: BoxFit.cover,
                       ),
                       borderRadius: BorderRadius.circular(20),
@@ -72,19 +91,47 @@ class FullReportPage extends StatelessWidget {
                   ),
                 ),
 
-                // Display the full report
-                Padding(
-                  padding: const EdgeInsets.symmetric(vertical: 20.0, horizontal: 16.0),
-                  child: Text(
-                    'Full Report:\n${attempt.fullReport}',  // Directly display the string
-                    textAlign: TextAlign.center,
-                    style: const TextStyle(
-                      color: Colors.white,
-                      fontSize: 14,
-                      fontWeight: FontWeight.bold,
+                // Display the full report as a list of strings with images
+                for (var i = 0; i < fullReportList.length; i++)
+                  Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 10.0, horizontal: 16.0),
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        // Display an image next to the text
+                        Container(
+                          width: 50,
+                          height: 50,
+                          decoration: BoxDecoration(
+                            image: DecorationImage(
+                              image: AssetImage(imagePaths[i % imagePaths.length]), // Loop through images
+                              fit: BoxFit.cover,
+                            ),
+                            borderRadius: const BorderRadius.all(Radius.circular(8)),
+                          ),
+                        ),
+                        const SizedBox(width: 10), // Space between image and text
+
+                        // Display the report string inside a container
+                        Expanded(
+                          child: Container(
+                            padding: const EdgeInsets.all(12),
+                            decoration: BoxDecoration(
+                              color: Colors.white.withOpacity(0.1),
+                              borderRadius: BorderRadius.circular(10),
+                            ),
+                            child: Text(
+                              fullReportList[i].trim(), // Ensure no extra whitespace
+                              style: const TextStyle(
+                                color: Colors.white,
+                                fontSize: 14,
+                              ),
+                            ),
+                          ),
+                        ),
+                      ],
                     ),
                   ),
-                ),
 
                 // Display immediate feedback
                 Padding(
