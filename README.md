@@ -24,24 +24,66 @@ The project is broken down into two sections. Backend and Frontend. The backend 
 - Every piece of feedback will accompany a visual aid so the user can better understand the feedback
     
 ## 📦 Installation
-For installation, all that is needed is for the computer to have Flutter installed and have access to a compatible IDE. For example Android Studio with the Flutter plugin or Visual Studio Code with the Flutter extension. The installation and setup of the IDE and Flutter are well documented here:
-https://docs.flutter.dev/get-started/install
+To get started with the Flutter project, you need to ensure a few things:
 
-Once the project is open within the environment, the user must be within the tennis directory, to change directories, in the terminal type:
-```python
+##### 1. Install Flutter:
+First, make sure Flutter is installed on your system. You can follow the official documentation for installation here: [Flutter Install Guide](https://docs.flutter.dev/get-started/install). This guide covers everything from downloading the Flutter SDK to setting up your system path.
+
+##### 2. Install a Compatible IDE:
+You'll also need a compatible Integrated Development Environment (IDE). Two popular options are:
+
+- Android Studio: Install the Flutter plugin in Android Studio. This will provide you with the necessary tools to develop Flutter applications.
+
+- Visual Studio Code (VS Code): Install the Flutter extension in VS Code, which makes it easy to run and debug Flutter applications.
+
+The installation and setup of the IDE, along with Flutter integration, is well documented in the official installation guide linked above.
+
+##### 3. Open the Project in Your IDE:
+Once you've installed Flutter and your chosen IDE, open the Flutter project within the environment. Navigate to the project's directory. In this case, you will be working within the tennis directory.
+There are two options to open this repository:
+
+You can either download this repository to your computer
+
+OR
+
+You can clone this repository by typing this command within the IDE's terminal:
+```bash
+git clone https://github.com/OllieV344/TheUQVisonariesFrontEnd
+```
+##### 4. Navigate to the Tennis Directory:
+Open the terminal in your IDE and change to the tennis directory by running the following command:
+
+Copy code:
+```bash
 cd .\tennis\
 ```
-Once in this directory, simply type:
-```python
+Explanation:
+This command tells the terminal to change the working directory to tennis, which is where the Flutter project files are located.
+
+##### 5. Install Flutter Dependencies:
+Once inside the tennis directory, you need to install the necessary dependencies for the project. This can be done by running the following command:
+
+Copy code:
+```bash
 flutter pub get
 ```
-and then:
-```python
+
+Explanation:
+This command fetches all the packages listed in the pubspec.yaml file. These packages include Flutter libraries and third-party dependencies required by the project. Think of it as downloading all the external code the project relies on.
+
+##### 6. Run the Application:
+Finally, to run the Flutter application, use the following command:
+
+Copy code:
+```bash
 flutter run
 ```
 
+Explanation:
+This command compiles the Flutter project and launches the application on a connected device or emulator. It will use the configuration defined in the main.dart file to display the application.
+
 ## 🚀 How to use
-The app is easy to use. When the app is opened the home page has the option to start a session, once clicked the user is guided with the set up. The app will help the user get in the correct position and then will prompt the user to start their serve. 
+The app is easy to use. When the app is opened the home page has the option to start a session, once clicked the user is guided with the set up. The app will help the user get in the correct position and then will prompt the user to start their serve. It is assumed that the user has a tripod or a method of proping their phone up to record the video.
 
 The app will then give verbal feedback and allow the user to read their feedback and start the next serve when ready. Once the user is done, they can finish the session and receive a session review.
 Previous sessions can be accessed at any time as well.
