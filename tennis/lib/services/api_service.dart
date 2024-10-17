@@ -15,7 +15,7 @@ class ApiService {
       },
     );
 
-    if (response.statusCode == 200) {
+    if (response.statusCode == 201) {
       final jsonResponse = jsonDecode(response.body);
       return jsonResponse['session_id'];
     } else {

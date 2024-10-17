@@ -38,7 +38,7 @@ class FullReportPage extends StatelessWidget {
               id: 0, // Provide a default value
               sessionId: sessionId,
               attemptNumber: attemptNumber,
-              fullReport: [],
+              fullReport: '', // Changed to string
               immediateFeedback: 'No feedback available',
               serveScore: 0.0,
               velocity: 0.0,
@@ -49,11 +49,6 @@ class FullReportPage extends StatelessWidget {
               contactFrameValid: false,
             ),
           );
-
-          // Display an error message if the attempt is not found
-          if (attempt.fullReport.isEmpty) {
-            return const Center(child: Text('Attempt not found.'));
-          }
 
           return Container(
             width: screenWidth,
@@ -81,7 +76,7 @@ class FullReportPage extends StatelessWidget {
                 Padding(
                   padding: const EdgeInsets.symmetric(vertical: 20.0, horizontal: 16.0),
                   child: Text(
-                    'Full Report:\n${attempt.fullReport.join('\n')}',
+                    'Full Report:\n${attempt.fullReport}',  // Directly display the string
                     textAlign: TextAlign.center,
                     style: const TextStyle(
                       color: Colors.white,
@@ -111,4 +106,3 @@ class FullReportPage extends StatelessWidget {
     );
   }
 }
-

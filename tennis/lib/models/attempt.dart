@@ -4,7 +4,7 @@ class Attempt {
   final int? id;
   final int sessionId;
   final int attemptNumber;
-  final List<String> fullReport;
+  final String fullReport;
   final String immediateFeedback;
   final double serveScore;
   final double velocity;
