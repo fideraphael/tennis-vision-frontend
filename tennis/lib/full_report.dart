@@ -83,7 +83,7 @@ class FullReportPage extends StatelessWidget {
                     height: 200, // Adjust height as necessary
                     decoration: BoxDecoration(
                       image: const DecorationImage(
-                        image: AssetImage('assets/bad.png'),
+                        image: AssetImage('assets/Release/release2.png'),
                         fit: BoxFit.cover,
                       ),
                       borderRadius: BorderRadius.circular(20),

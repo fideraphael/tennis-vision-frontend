@@ -69,7 +69,7 @@ class _FeedbackPageState extends State<FeedbackPage> {
                             height: 250,
                             color: Colors.green[200],
                             child: Image.asset(
-                              'assets/good.png',
+                              'assets/Contact/contact1.png',
                               fit: BoxFit.cover,
                             ),
                           ),

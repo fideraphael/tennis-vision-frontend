@@ -23,11 +23,20 @@ class ApiService {
     }
   }
 
-  Future<void> endSession(String sessionUUID) async {
+  Future<Map<String, dynamic>> endSession(String sessionUUID) async {
     final url = Uri.parse('$_baseUrl/end/$sessionUUID');
     final response = await http.post(url);
 
-    if (response.statusCode != 200) {
+    if (response.statusCode == 200) {
+      final jsonResponse = jsonDecode(response.body);
+
+      // Return the desired values
+      return {
+        'session_review': jsonResponse['session_review'], // Return the session review
+        'average_score': jsonResponse['average_score'], // Return the average serve score
+        'average_velocity': jsonResponse['average_velocity'], // Return the average velocity
+      };
+    } else {
       throw Exception('Failed to end session');
     }
   }

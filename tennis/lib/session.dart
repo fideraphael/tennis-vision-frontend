@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:tennis/services/api_service.dart';
 import 'models/session.dart'; // Import the enhanced Session model
 import 'attempts.dart'; // Import AttemptsPage
 import 'score.dart' as score; // Import your score module with ProgressIndicator
+import 'services/db_helper.dart';
 
 class SessionPage extends StatefulWidget {
   @override
@@ -10,6 +12,10 @@ class SessionPage extends StatefulWidget {
 
 class _SessionPageState extends State<SessionPage> {
   late Future<List<Session>> _sessionsFuture; // Future to hold fetched sessions
+  late String sessionUUID = "";
+  final ApiService apiService = ApiService();
+  late bool sessionStatus = false;
+
 
   @override
   void initState() {
@@ -24,6 +30,18 @@ class _SessionPageState extends State<SessionPage> {
     });
   }
 
+  Future<void> _startSession() async {
+    try {
+      sessionUUID = await apiService
+          .startSession(); // Start the session and store sessionUUID
+      setState(() {
+        sessionStatus = true;
+      });
+    } catch (e) {
+      print('Error starting session: $e');
+    }
+  }
+
   // Method to add a new session and refresh the session list
   Future<void> _addNewSession() async {
     final newSession = Session(
@@ -36,6 +54,16 @@ class _SessionPageState extends State<SessionPage> {
     // Save the new session to the database
     await newSession.save();
 
+    int? recentSessionId = await DatabaseHelper().getMostRecentSessionId();
+
+    await _startSession();
+
+    if (recentSessionId != null) {
+      _navigateToAttempts(context, recentSessionId);
+    } else {
+      print('No recent session ID found.');
+    }
+
     // Reload the list of sessions after insertion
     _loadSessions();
   }
@@ -46,6 +74,8 @@ void _navigateToAttempts(BuildContext context, int sessionId) {
     MaterialPageRoute(
       builder: (context) => AttemptsPage(
         sessionId: sessionId,  // Pass sessionId instead of serveScores and velocities
+        sessionStatus: sessionStatus,
+        sessionUUID: sessionUUID,
       ),
     ),
   );
@@ -125,7 +155,7 @@ void _navigateToAttempts(BuildContext context, int sessionId) {
                                             ),
                                             const SizedBox(height: 8.0),
                                             Text(
-                                              session.sessionReview,
+                                              "",
                                               style: const TextStyle(
                                                 fontSize: 14.0,
                                                 color: Colors.grey,
@@ -140,7 +170,7 @@ void _navigateToAttempts(BuildContext context, int sessionId) {
                                         children: [
                                           if (session.averageServeScore != null)
                                             score.ProgressIndicator(
-                                              progress: (session.averageServeScore ?? 0) / 10, // Assuming max score is 10
+                                              progress: (session.averageServeScore ?? 0) / 100, // Assuming max score is 10
                                             ),
                                           if (session.averageVelocity != null)
                                             score.ProgressIndicator(

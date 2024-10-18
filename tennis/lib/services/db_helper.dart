@@ -66,6 +66,17 @@ class DatabaseHelper {
     return await db.insert('sessions', session.toMap());
   }
 
+  // Update an existing session
+  Future<int> updateSession(Session session) async {
+    final db = await database;
+    return await db.update(
+      'sessions',
+      session.toMap(),
+      where: 'id = ?',
+      whereArgs: [session.id],
+    );
+  }
+
   // Insert a new attempt with an incremented attempt number
   Future<int> insertAttempt(Attempt attempt) async {
     final db = await database;
@@ -102,5 +113,49 @@ class DatabaseHelper {
     return List.generate(maps.length, (i) {
       return Session.fromMap(maps[i]);
     });
+  }
+
+  // Get the most recently created session ID
+  Future<int?> getMostRecentSessionId() async {
+    final db = await database;
+    final List<Map<String, dynamic>> maps = await db.query(
+      'sessions',
+      orderBy: 'id DESC', // Sort by id in descending order
+      limit: 1, // Limit to the most recent entry
+    );
+
+    if (maps.isNotEmpty) {
+      return maps.first['id'] as int; // Return the session ID
+    }
+    return null; // Return null if there are no sessions
+  }
+
+  Future<String?> getSessionReviewById(int sessionId) async {
+    final db = await database;
+    final List<Map<String, dynamic>> maps = await db.query(
+      'sessions',
+      columns: ['session_review'], // Only fetch the session review column
+      where: 'id = ?',
+      whereArgs: [sessionId],
+    );
+
+    if (maps.isNotEmpty) {
+      return maps.first['session_review'] as String; // Return the session review
+    }
+    return null; // Return null if no session found
+  }
+
+  Future<Map<String, dynamic>?> getSessionById(int sessionId) async {
+    final db = await database;
+    final List<Map<String, dynamic>> maps = await db.query(
+      'sessions',
+      where: 'id = ?',
+      whereArgs: [sessionId],
+    );
+
+    if (maps.isNotEmpty) {
+      return maps.first; // Return the first (and only) match as a Map
+    }
+    return null; // Return null if no session found
   }
 }

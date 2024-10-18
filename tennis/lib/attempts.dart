@@ -3,13 +3,22 @@ import 'package:flutter/material.dart';
 import 'feedback.dart';
 import 'camera.dart';
 import 'models/attempt.dart';
+import 'models/session.dart';
+import 'services/api_service.dart';
+import 'services/db_helper.dart';
+import 'dart:async';
+import 'final_review.dart';
 
 class AttemptsPage extends StatefulWidget {
   final int sessionId;
+  final String sessionUUID;
+  final bool sessionStatus;
 
   const AttemptsPage({
     Key? key,
     required this.sessionId,
+    required this.sessionUUID,
+    required this.sessionStatus,
   }) : super(key: key);
 
   @override
@@ -18,15 +27,29 @@ class AttemptsPage extends StatefulWidget {
 
 class _AttemptsPageState extends State<AttemptsPage> {
   late Future<List<Attempt>> _attemptsFuture;
+  final ApiService apiService = ApiService();
+  late bool sessionStat;
+  late double averageVelocity = 0.0;
+  late double averageServeScore = 0.0;
+  late String sessionReview = "";
 
   List<double> currentServeScores = [];
   List<double> currentVelocities = [];
   int currentAttemptIndex = 0;
+  Timer? _timer; // Timer instance
 
   @override
   void initState() {
     super.initState();
     _loadAttempts();
+    sessionStat = widget.sessionStatus;
+    if (!sessionStat) {
+      // Fetch the session review from the database if sessionStat is false
+      _loadSessionReview();
+    }
+    _timer = Timer.periodic(const Duration(seconds: 15), (timer) {
+      _loadAttempts(); // Reload attempts every 15 seconds
+    });
   }
 
   void _loadAttempts() {
@@ -34,6 +57,53 @@ class _AttemptsPageState extends State<AttemptsPage> {
       _attemptsFuture = Attempt.fetchBySession(widget.sessionId);
     });
   }
+
+  Future<void> _loadSessionReview() async {
+    final review = await DatabaseHelper().getSessionReviewById(widget.sessionId);
+    setState(() {
+      sessionReview = review ?? "No review available for this session.";
+    });
+  }
+
+  void _navigateToSessionReview(BuildContext context, int sessionId) {
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (context) => SessionReviewPage(
+          sessionId: sessionId, // Pass the session ID to the SessionReviewPage
+        ),
+      ),
+    );
+  }
+
+  Future<void> _endSession() async {
+    try {
+      final response = await apiService.endSession(widget.sessionUUID);
+      setState(() {
+        sessionStat = false;
+        averageVelocity = response['average_velocity'];
+        averageServeScore = response['average_score'];
+        sessionReview = response['session_review'];
+      });
+
+      final updatedSession = Session(
+        id: widget.sessionId, // Use the session ID from widget
+        sessionReview: response['session_review'], // Update session review from the response
+        averageServeScore: response['average_score']?.toDouble(), // Convert to double if necessary
+        averageVelocity: response['average_velocity']?.toDouble(), // Convert to double if necessary
+      );
+
+      // Call the database helper to update the session
+      await DatabaseHelper().updateSession(updatedSession);
+
+      // _navigateToSessionReview(context, widget.sessionId);
+      print('Session ended successfully');
+    } catch (e) {
+      print('Error ending session: $e');
+      _navigateToSessionReview(context, widget.sessionId);
+    }
+  }
+
 
   int get numberOfAttempts => currentServeScores.length;
 
@@ -104,7 +174,7 @@ class _AttemptsPageState extends State<AttemptsPage> {
                         ),
                         const SizedBox(height: 16), // Padding below the graph
                         Padding(
-                          padding: const EdgeInsets.all(4.0),
+                          padding: const EdgeInsets.all(8.0),
                           child: Center(
                             child: Container(
                               padding: const EdgeInsets.all(8.0),
@@ -112,10 +182,12 @@ class _AttemptsPageState extends State<AttemptsPage> {
                                 color: Colors.white.withOpacity(0.3), // White with 30% opacity
                                 borderRadius: const BorderRadius.all(Radius.circular(10)),
                               ),
-                              child: const Text(
-                                "Review your attempts and put your phone on the side of the field when recording new attempts",
-                                style: TextStyle(
-                                  fontSize: 20, // Increased font size
+                              child: Text(
+                                sessionReview.isEmpty
+                                    ? "Review your attempts and put your phone on the side of the field when recording new attempts"
+                                    : sessionReview,
+                                style: const TextStyle(
+                                  fontSize: 16, // Increased font size
                                   color: Colors.white, // White text color
                                   fontWeight: FontWeight.bold, // Bold text
                                 ),
@@ -124,7 +196,7 @@ class _AttemptsPageState extends State<AttemptsPage> {
                             ),
                           ),
                         ),
-                        const SizedBox(height: 20),
+                        const SizedBox(height: 28),
                         Expanded(
                           flex: 4,
                           child: ListView.builder(
@@ -158,7 +230,7 @@ class _AttemptsPageState extends State<AttemptsPage> {
                                     ),
                                     child: Text(
                                       'Attempt ${index + 1}',
-                                      style: const TextStyle(fontSize: 18, color: Colors.black, fontWeight: FontWeight.bold),
+                                      style: const TextStyle(fontSize: 18, color: Colors.black),
                                     ),
                                   ),
                                 ),
@@ -172,31 +244,87 @@ class _AttemptsPageState extends State<AttemptsPage> {
                 }
               },
             ),
+            if (!sessionStat) // Show the button only if sessionStat is false
+              Container(
+                width: double.infinity,
+                padding: const EdgeInsets.all(10),
+                child: ElevatedButton(
+                  onPressed: () async {
+                    // Create a session object with updated values
+                    Session updatedSession = Session(
+                      id: widget.sessionId, // Use the sessionId stored in widget
+                      sessionReview: sessionReview, // Replace with your updated review
+                      averageServeScore: averageServeScore, // Replace with your updated average serve score
+                      averageVelocity: averageVelocity, // Replace with your updated average velocity
+                    );
+
+                    // Update the session in the database
+                    await DatabaseHelper().updateSession(updatedSession);
+
+
+                  },
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: const Color(0xff505446),
+                    shape: const StadiumBorder(),
+                    minimumSize: const Size(260, 50),
+                  ),
+                  child: const Text(
+                    "See Full Session Review",
+                    style: TextStyle(
+                      fontSize: 20,
+                      fontFamily: 'Quicksand',
+                      color: Colors.white,
+                    ),
+                  ),
+                ),
+              ),
           ],
         ),
       ),
-      floatingActionButton: FloatingActionButton(
-        heroTag: 'cameraButtonInAttempts',
-        onPressed: () async {
-          int currentAttemptNumber = currentAttemptIndex + 2;
+      floatingActionButton: Stack(
+        alignment: Alignment.bottomRight,
+        children: [
+          Column(
+            mainAxisAlignment: MainAxisAlignment.end,
+            children: [
+                FloatingActionButton(
+                  heroTag: 'checkmarkButton',
+                  onPressed: () async {
+                    await _endSession();
+                  },
+                  tooltip: 'Confirm Attempt',
+                  child: const Icon(Icons.check),
+                ),
+              const SizedBox(height: 16), // Space between buttons
+              if (sessionStat)
+                FloatingActionButton(
+                  heroTag: 'cameraButtonInAttempts',
+                  onPressed: () async {
+                    int currentAttemptNumber = currentAttemptIndex + 2;
 
-          Navigator.push(
-            context,
-            MaterialPageRoute(
-              builder: (context) => CameraPage(
-                attemptNumber: currentAttemptNumber,
-                sessionId: widget.sessionId,
-              ),
-            ),
-          ).then((_) {
-            _loadAttempts();
-          });
-        },
-        tooltip: 'Go to Camera',
-        child: const Icon(Icons.camera_alt),
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => CameraPage(
+                          attemptNumber: currentAttemptNumber,
+                          sessionId: widget.sessionId,
+                          sessionUUID: widget.sessionUUID,
+                        ),
+                      ),
+                    ).then((_) {
+                      _loadAttempts();
+                    });
+                  },
+                  tooltip: 'Go to Camera',
+                  child: const Icon(Icons.camera_alt),
+                ),
+            ],
+          ),
+        ],
       ),
     );
   }
+
 
   Widget _buildGraph(List<double> data, String title) {
     return Column(

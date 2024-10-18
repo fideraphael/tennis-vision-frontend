@@ -14,6 +14,10 @@ class Session {
     this.averageVelocity, // Keep as nullable
   });
 
+  String get review => sessionReview;
+  double? get avgVelocity => averageVelocity;
+  double? get avgServeScore => averageServeScore;
+
   // Convert a Session object into a Map (for inserting into SQLite)
   Map<String, dynamic> toMap() {
     var map = {
