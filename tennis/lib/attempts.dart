@@ -244,40 +244,6 @@ class _AttemptsPageState extends State<AttemptsPage> {
                 }
               },
             ),
-            if (!sessionStat) // Show the button only if sessionStat is false
-              Container(
-                width: double.infinity,
-                padding: const EdgeInsets.all(10),
-                child: ElevatedButton(
-                  onPressed: () async {
-                    // Create a session object with updated values
-                    Session updatedSession = Session(
-                      id: widget.sessionId, // Use the sessionId stored in widget
-                      sessionReview: sessionReview, // Replace with your updated review
-                      averageServeScore: averageServeScore, // Replace with your updated average serve score
-                      averageVelocity: averageVelocity, // Replace with your updated average velocity
-                    );
-
-                    // Update the session in the database
-                    await DatabaseHelper().updateSession(updatedSession);
-
-
-                  },
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xff505446),
-                    shape: const StadiumBorder(),
-                    minimumSize: const Size(260, 50),
-                  ),
-                  child: const Text(
-                    "See Full Session Review",
-                    style: TextStyle(
-                      fontSize: 20,
-                      fontFamily: 'Quicksand',
-                      color: Colors.white,
-                    ),
-                  ),
-                ),
-              ),
           ],
         ),
       ),
