@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:sqflite/sqflite.dart';
-import 'package:flutter_tts/flutter_tts.dart'; 
 import 'services/db_helper.dart';
 import 'full_report.dart';
 import 'models/attempt.dart';
@@ -22,9 +21,6 @@ class FeedbackPage extends StatefulWidget {
 class _FeedbackPageState extends State<FeedbackPage> {
   Attempt? attempt; // To hold the fetched attempt data
   bool isLoading = true;
-
-  final FlutterTts flutterTts = FlutterTts();
-  bool _isSpeaking = false; // Track whether the TTS is speaking or not
 
   @override
   void initState() {
@@ -50,32 +46,6 @@ class _FeedbackPageState extends State<FeedbackPage> {
       // Handle if no attempt is found
       setState(() {
         isLoading = false;
-      });
-    }
-  }
-
-  // Function to trigger TTS for the feedback text
-  Future<void> _speak(String text) async {
-    if (_isSpeaking) {
-      await flutterTts.stop();
-      setState(() {
-        _isSpeaking = false;
-      });
-    } else {
-      await flutterTts.setLanguage("en-US");
-      await flutterTts.setPitch(0.75);
-      await flutterTts.setSpeechRate(1.0);
-      await flutterTts.setVolume(1.0);
-      await flutterTts.speak(text);
-      setState(() {
-        _isSpeaking = true;
-      });
-
-      // Check if TTS has finished speaking and update the state
-      flutterTts.setCompletionHandler(() {
-        setState(() {
-          _isSpeaking = false;
-        });
       });
     }
   }
@@ -142,18 +112,6 @@ class _FeedbackPageState extends State<FeedbackPage> {
                               textAlign: TextAlign.justify,
                             ),
                             const SizedBox(height: 24),
-
-                            // TTS Button to listen to immediate feedback
-                            ElevatedButton(
-                              onPressed: () {
-                                _speak(attempt!.immediateFeedback); // Speak the feedback text
-                              },
-                              style: ElevatedButton.styleFrom(
-                                minimumSize: const Size(double.infinity, 50),
-                              ),
-                              child: Text(_isSpeaking ? 'Stop' : 'Listen!'),
-                            ),
-                            const SizedBox(height: 16),
 
                             ElevatedButton(
                               onPressed: () {
