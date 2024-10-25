@@ -45,7 +45,7 @@ class _SessionReviewPageState extends State<SessionReviewPage> {
             return const Center(child: Text('Session not found'));
           } else {
             final sessionData = snapshot.data!;
-            return Padding(
+            return SingleChildScrollView( // Make content scrollable
               padding: const EdgeInsets.all(16.0),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
